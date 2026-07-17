@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="PlantDoc — diagnosticarea problemelor plantelor cu inteligență artificială. Fotografiază planta și primești un diagnostic detaliat.">
+  <meta name="theme-color" content="#2f7d4f">
+  <title>PlantDoc — Diagnostic AI pentru plante</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   PlantDoc — foaie de stil principală
+   Temă: verde / alb, accente subtile de albastru.
+   Suportă mod luminos și mod întunecat prin atributul
+   [data-theme] de pe <html>.
+   ============================================================ */
+
+/* ---------- Variabile de temă ---------- */
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 9px;
+
+  --shadow-soft: 0 8px 30px rgba(23, 55, 38, 0.08);
+  --shadow-card: 0 2px 12px rgba(23, 55, 38, 0.06);
+
+  --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-theme="light"] {
+  --bg: #f4f7f4;
+  --bg-elevated: #ffffff;
+  --bg-muted: #e8f0e9;
+  --text: #1c2a21;
+  --text-soft: #52645a;
+  --border: #dbe6dd;
+
+  --green: #2f7d4f;
+  --green-strong: #256841;
+  --green-soft: #e3f2e8;
+  --blue: #3a7ca5;
+  --blue-soft: #e7f1f7;
+
+  --danger: #b3402f;
+  --danger-soft: #fbe9e5;
+  --warn: #a06b13;
+  --warn-soft: #faf0da;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+}
+
+html[data-theme="dark"] {
+  --bg: #101711;
+  --bg-elevated: #18211a;
+  --bg-muted: #1e2a20;
+  --text: #e7efe8;
+  --text-soft: #9db3a4;
+  --border: #2b3a2e;
+
+  --green: #5cbf85;
+  --green-strong: #7ed09e;
+  --green-soft: #1e3327;
+  --blue: #7ab8d9;
+  --blue-soft: #1b2b35;
+
+  --danger: #e58873;
+  --danger-soft: #3a221c;
+  --warn: #e0b566;
+  --warn-soft: #362b16;
+  --ok: #5cbf85;
+  --ok-soft: #1e3327;
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Reset & fundație ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+}
+
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; }
+a { color: var(--blue); }
+
+.container {
+  width: min(860px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Antet ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-icon { font-size: 1.5rem; }
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+.brand-name em { color: var(--green); font-style: italic; }
+
+.header-actions { display: flex; gap: 0.4rem; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text-soft);
+  transition: color var(--transition), border-color var(--transition), transform var(--transition);
+}
+.icon-btn:hover { color: var(--green); border-color: var(--green); transform: translateY(-1px); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* Iconițele soare/lună se schimbă în funcție de temă */
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+/* ---------- Ecrane (view-uri) ---------- */
+.view { padding-block: 2rem 4rem; animation: view-in 320ms ease both; }
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; margin-block: 1.5rem 2rem; }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em { color: var(--green); }
+
+.hero-sub {
+  max-width: 34rem;
+  margin-inline: auto;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+}
+
+/* ---------- Card de captură ---------- */
+.capture-card {
+  background: var(--bg-elevated);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: border-color var(--transition), background var(--transition);
+}
+.capture-card.drag-over { border-color: var(--green); background: var(--green-soft); }
+
+.capture-empty { text-align: center; }
+
+.capture-illustration { font-size: 3.2rem; margin-bottom: 0.5rem; }
+
+.capture-hint { color: var(--text-soft); margin: 0 0 1.5rem; font-size: 0.95rem; }
+
+.capture-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Butoane ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background var(--transition), color var(--transition);
+}
+.btn svg { width: 18px; height: 18px; }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--green) 40%, transparent);
+}
+html[data-theme="dark"] .btn-primary { color: #0d1a12; }
+.btn-primary:hover { background: var(--green-strong); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 25%, transparent);
+}
+.btn-secondary:hover { transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-soft);
+  border-color: var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-soft); }
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+
+.btn-lg { padding: 0.9rem 1.9rem; font-size: 1.05rem; }
+
+/* ---------- Previzualizare imagine ---------- */
+.capture-preview { text-align: center; }
+
+.capture-preview img {
+  margin-inline: auto;
+  max-height: 420px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  object-fit: contain;
+}
+
+.preview-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Indicator de progres ---------- */
+.capture-loading { text-align: center; padding-block: 1.5rem; }
+
+.leaf-spinner {
+  font-size: 3rem;
+  display: inline-block;
+  animation: leaf-sway 1.6s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.12); }
+}
+
+.loading-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.2rem;
+}
+
+.loading-step { color: var(--text-soft); margin: 0 0 1.25rem; min-height: 1.5em; }
+
+.progress-track {
+  max-width: 320px;
+  margin-inline: auto;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  transition: width 600ms ease;
+}
+
+/* ---------- Alerte ---------- */
+.alert {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  animation: view-in 260ms ease both;
+}
+.alert p { margin: 0.25rem 0 0; }
+
+.alert-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+/* ---------- Lista de capabilități ---------- */
+.features { margin-top: 3rem; text-align: center; }
+
+.features h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.feature-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.feature-tags li {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+/* ---------- Bară de acțiuni pentru rezultat ---------- */
+.result-toolbar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.toolbar-spacer { flex: 1; }
+
+/* ---------- Rezultat ---------- */
+.result-content { display: grid; gap: 1.25rem; }
+
+.result-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.result-header {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (max-width: 540px) {
+  .result-header { grid-template-columns: 1fr; text-align: center; }
+  .result-header img { margin-inline: auto; }
+}
+
+.result-header img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.result-date { color: var(--text-soft); font-size: 0.85rem; margin: 0 0 0.25rem; }
+
+.plant-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.plant-latin { color: var(--text-soft); font-style: italic; margin: 0.15rem 0 0.5rem; }
+
+/* Insignă de încredere / stare */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.badge-blue { background: var(--blue-soft); color: var(--blue); }
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+.badges-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+
+/* Rezumat */
+.result-summary {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+/* Card de problemă */
+.problem-card { border-left: 4px solid var(--warn); }
+.problem-card.severity-ridicata { border-left-color: var(--danger); }
+.problem-card.severity-scazuta { border-left-color: var(--ok); }
+
+.problem-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.problem-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.problem-desc { color: var(--text-soft); margin: 0.5rem 0 0; }
+
+.result-subheading {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.result-list { margin: 0; padding-left: 1.25rem; }
+.result-list li { margin-bottom: 0.35rem; }
+.result-list.checklist { list-style: none; padding-left: 0; }
+.result-list.checklist li {
+  padding-left: 1.7rem;
+  position: relative;
+}
+.result-list.checklist li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.recovery-row {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Bara de încredere */
+.confidence {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.confidence-track {
+  flex: 1;
+  max-width: 220px;
+  height: 7px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  border-radius: 999px;
+  transition: width 800ms ease;
+}
+.confidence-label { font-size: 0.85rem; font-weight: 700; color: var(--text-soft); }
+
+/* ---------- Istoric ---------- */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 0 0 0.25rem;
+}
+.section-sub { color: var(--text-soft); margin: 0 0 1.5rem; }
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.history-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.history-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+
+.history-card img { width: 100%; height: 140px; object-fit: cover; }
+
+.history-card-body { padding: 0.85rem 1rem 1rem; }
+.history-card-title { font-weight: 800; margin: 0 0 0.15rem; font-size: 0.98rem; }
+.history-card-sub { color: var(--text-soft); font-size: 0.82rem; margin: 0 0 0.5rem; }
+
+.empty-state { text-align: center; padding-block: 3rem; color: var(--text-soft); }
+.empty-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+
+/* ---------- Dialog ---------- */
+.dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  width: min(480px, calc(100% - 2rem));
+  padding: 0;
+}
+.dialog::backdrop { background: rgba(10, 20, 14, 0.5); backdrop-filter: blur(3px); }
+
+.dialog-body { padding: 1.75rem; }
+.dialog-body h2 { font-family: var(--font-display); margin: 0 0 0.5rem; }
+.dialog-text { color: var(--text-soft); font-size: 0.92rem; }
+
+.field { display: block; margin-block: 1.25rem; }
+.field span { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
+.field input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.field input:focus { outline: none; border-color: var(--green); }
+
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+/* ---------- Subsol ---------- */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.25rem;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ---------- Stiluri pentru tipărire (Descarcă PDF) ---------- */
+@media print {
+  .app-header, .app-footer, .no-print { display: none !important; }
+  body { background: #fff; color: #111; }
+  .view { padding: 0; animation: none; }
+  #captureView, #historyView { display: none !important; }
+  #resultView { display: block !important; }
+  .result-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .confidence-fill, .progress-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ---------- Accesibilitate: reducerea mișcării ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+  <!-- ===================== Antet ===================== -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" id="brandLink">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <span class="brand-name">Plant<em>Doc</em></span>
+      </a>
+      <nav class="header-actions">
+        <button class="icon-btn" id="historyBtn" title="Istoric analize" aria-label="Istoric analize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Comută tema" aria-label="Comută tema luminoasă/întunecată">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Setări" aria-label="Setări">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== Ecranul principal (captură) ===================== -->
+    <section id="captureView" class="view">
+      <div class="hero">
+        <h1>Planta ta are o problemă?<br><em>Află diagnosticul în câteva secunde.</em></h1>
+        <p class="hero-sub">Fotografiază planta sau încarcă o imagine din galerie. Inteligența artificială identifică problema, cauzele probabile și îți spune exact cum o rezolvi.</p>
+      </div>
+
+      <!-- Zona de captură / încărcare -->
+      <div class="capture-card" id="dropZone">
+        <!-- Starea inițială: fără imagine selectată -->
+        <div class="capture-empty" id="captureEmpty">
+          <div class="capture-illustration" aria-hidden="true">🪴</div>
+          <p class="capture-hint">Trage o imagine aici sau folosește butoanele de mai jos</p>
+          <div class="capture-buttons">
+            <button class="btn btn-primary" id="cameraBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Fotografiază planta
+            </button>
+            <button class="btn btn-secondary" id="galleryBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Încarcă imagine
+            </button>
+          </div>
+          <!-- Input pentru cameră (pe mobil deschide camera din spate) -->
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+          <!-- Input pentru galerie -->
+          <input type="file" id="galleryInput" accept="image/*" hidden>
+        </div>
+
+        <!-- Starea cu imagine: previzualizare înainte de analiză -->
+        <div class="capture-preview hidden" id="capturePreview">
+          <img id="previewImage" alt="Previzualizarea imaginii cu planta">
+          <div class="preview-actions">
+            <button class="btn btn-primary btn-lg" id="analyzeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Analizează planta
+            </button>
+            <button class="btn btn-ghost" id="changeImageBtn">Schimbă imaginea</button>
+          </div>
+        </div>
+
+        <!-- Starea de analiză: indicator de progres -->
+        <div class="capture-loading hidden" id="captureLoading" role="status" aria-live="polite">
+          <div class="leaf-spinner" aria-hidden="true">🌱</div>
+          <p class="loading-title">Analizez planta…</p>
+          <p class="loading-step" id="loadingStep">Pregătesc imaginea</p>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <!-- Mesaj de eroare -->
+      <div class="alert alert-error hidden" id="errorBox" role="alert">
+        <strong>A apărut o problemă</strong>
+        <p id="errorMessage"></p>
+      </div>
+
+      <!-- Ce poate detecta aplicația -->
+      <div class="features">
+        <h2>Ce poate identifica PlantDoc</h2>
+        <ul class="feature-tags">
+          <li>Frunze galbene</li><li>Frunze maronii</li><li>Frunze uscate</li><li>Frunze ofilite</li>
+          <li>Pete negre</li><li>Pete albe</li><li>Mucegai</li><li>Putrezirea rădăcinilor</li>
+          <li>Dăunători</li><li>Lipsă de apă</li><li>Exces de apă</li><li>Lipsă de lumină</li>
+          <li>Prea multă lumină</li><li>Deficiențe de nutrienți</li><li>Boli fungice</li>
+          <li>Boli bacteriene</li><li>Boli virale</li><li>Arsuri solare</li><li>Identificarea speciei</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Ecranul cu rezultate ===================== -->
+    <section id="resultView" class="view hidden">
+      <div class="result-toolbar no-print">
+        <button class="btn btn-ghost" id="backBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Înapoi
+        </button>
+        <div class="toolbar-spacer"></div>
+        <button class="btn btn-secondary" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Distribuie
+        </button>
+        <button class="btn btn-secondary" id="pdfBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descarcă PDF
+        </button>
+      </div>
+
+      <!-- Conținutul rezultatului este generat dinamic de js/ui.js -->
+      <div id="resultContent" class="result-content"></div>
+    </section>
+
+    <!-- ===================== Ecranul cu istoric ===================== -->
+    <section id="historyView" class="view hidden">
+      <div class="result-toolbar no-print">
+        <button class="btn btn-ghost" id="historyBackBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Înapoi
+        </button>
+        <div class="toolbar-spacer"></div>
+        <button class="btn btn-danger-ghost" id="clearHistoryBtn">Șterge istoricul</button>
+      </div>
+      <h2 class="section-title">Istoricul analizelor</h2>
+      <p class="section-sub">Analizele sunt salvate local, doar pe dispozitivul tău.</p>
+      <div id="historyList" class="history-grid"></div>
+      <div id="historyEmpty" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">🍃</div>
+        <p>Nu ai încă nicio analiză salvată.<br>Fotografiază prima ta plantă!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Dialog setări (cheie API) ===================== -->
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Setări</h2>
+      <p class="dialog-text">
+        PlantDoc folosește modelul <strong>Claude Opus 4.8</strong> (Anthropic) pentru analiza imaginilor.
+        Introdu cheia ta API — este salvată doar în browserul tău și nu părăsește dispozitivul
+        decât către serverul Anthropic. Poți obține o cheie de pe
+        <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.
+      </p>
+      <label class="field">
+        <span>Cheia API Anthropic</span>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      </label>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel">Renunță</button>
+        <button class="btn btn-primary" id="saveSettingsBtn" value="save">Salvează</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="app-footer no-print">
+    <div class="container">
+      <p>PlantDoc · Diagnostic orientativ generat de AI — pentru cazuri grave consultă un specialist horticol.</p>
+    </div>
+  </footer>
+
+  <script>
+(function(){
+"use strict";
+
+// ===== config =====
+/**
+ * config.js — configurarea aplicației PlantDoc.
+ *
+ * Conține modelul AI folosit, promptul de sistem și schema JSON
+ * care garantează un răspuns structurat de la API (structured outputs).
+ */
+
+/** Modelul Anthropic folosit pentru analiza imaginilor. */
+const MODEL = "claude-opus-4-8";
+
+/** Endpoint-ul API-ului Anthropic Messages. */
+const API_URL = "https://api.anthropic.com/v1/messages";
+
+/** Versiunea API-ului Anthropic. */
+const API_VERSION = "2023-06-01";
+
+/** Numărul maxim de tokeni pentru răspuns. */
+const MAX_TOKENS = 8192;
+
+/** Latura maximă (în pixeli) la care redimensionăm imaginea înainte de trimitere. */
+const MAX_IMAGE_SIZE = 1568;
+
+/** Numărul maxim de analize păstrate în istoric (localStorage are spațiu limitat). */
+const MAX_HISTORY_ITEMS = 20;
+
+/**
+ * Promptul de sistem: definește rolul modelului și stilul răspunsului.
+ * Modelul răspunde exclusiv prin JSON-ul impus de RESPONSE_SCHEMA,
+ * deci aici ne concentrăm pe calitatea diagnosticului.
+ */
+const SYSTEM_PROMPT = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza fotografiilor.
+
+Sarcina ta:
+1. Verifică dacă imaginea conține o plantă. Dacă nu conține, setează "is_plant" pe false și explică pe scurt în "summary".
+2. Dacă poți, identifică specia plantei (nume popular românesc + denumire științifică) și estimează încrederea identificării.
+3. Identifică TOATE problemele vizibile: frunze galbene/maronii/uscate/ofilite, pete negre sau albe, mucegai, putrezirea rădăcinilor, dăunători (afide, păianjeni roșii, musculițe albe etc.), lipsă sau exces de apă, lumină insuficientă sau excesivă, deficiențe de nutrienți, boli fungice/bacteriene/virale, arsuri solare sau orice altă problemă vizibilă.
+4. Pentru fiecare problemă oferă: cauzele probabile (ordonate de la cea mai probabilă), nivelul de încredere (0-100), pași concreți de rezolvare și timpul estimat de recuperare.
+5. Dacă planta este sănătoasă, spune asta clar și oferă doar recomandări de întreținere.
+
+Stil: limbaj simplu, pe înțelesul oricui, fără jargon. Explică raționamentul pe scurt în descrierea fiecărei probleme (ce indicii vizuale te-au condus la concluzie). Recomandările de îngrijire generală trebuie adaptate speciei identificate, dacă e cunoscută. Scrie totul în limba română.`;
+
+/**
+ * Schema JSON pentru structured outputs (output_config.format).
+ * API-ul garantează că răspunsul respectă această structură,
+ * deci interfața o poate afișa direct, fără parsare fragilă.
+ */
+const RESPONSE_SCHEMA = {
+  type: "object",
+  properties: {
+    is_plant: {
+      type: "boolean",
+      description: "true dacă imaginea conține o plantă",
+    },
+    summary: {
+      type: "string",
+      description: "Rezumatul diagnosticului în 2-3 fraze, limbaj simplu",
+    },
+    health_status: {
+      type: "string",
+      enum: ["sanatoasa", "probleme_minore", "probleme_moderate", "probleme_grave"],
+      description: "Starea generală de sănătate a plantei",
+    },
+    plant: {
+      type: "object",
+      description: "Identificarea speciei (detected=false dacă specia nu poate fi identificată)",
+      properties: {
+        detected: { type: "boolean" },
+        common_name: { type: "string", description: "Numele popular în română (gol dacă detected=false)" },
+        scientific_name: { type: "string", description: "Denumirea științifică (gol dacă detected=false)" },
+        confidence: { type: "integer", description: "Încrederea identificării, 0-100" },
+      },
+      required: ["detected", "common_name", "scientific_name", "confidence"],
+      additionalProperties: false,
+    },
+    problems: {
+      type: "array",
+      description: "Lista problemelor detectate (goală dacă planta e sănătoasă)",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string", description: "Numele scurt al problemei, ex: Frunze galbene" },
+          description: {
+            type: "string",
+            description: "Explicația problemei și a indiciilor vizuale care au dus la concluzie",
+          },
+          severity: {
+            type: "string",
+            enum: ["scazuta", "medie", "ridicata"],
+            description: "Gravitatea problemei",
+          },
+          confidence: { type: "integer", description: "Nivelul de încredere al diagnosticului, 0-100" },
+          causes: {
+            type: "array",
+            items: { type: "string" },
+            description: "Cauzele probabile, ordonate de la cea mai probabilă",
+          },
+          solutions: {
+            type: "array",
+            items: { type: "string" },
+            description: "Pași concreți de rezolvare, în ordinea în care trebuie aplicați",
+          },
+          recovery_time: { type: "string", description: "Timp estimat de recuperare, ex: 2-4 săptămâni" },
+        },
+        required: ["title", "description", "severity", "confidence", "causes", "solutions", "recovery_time"],
+        additionalProperties: false,
+      },
+    },
+    care_tips: {
+      type: "array",
+      items: { type: "string" },
+      description: "Recomandări generale de îngrijire, adaptate speciei dacă este identificată",
+    },
+  },
+  required: ["is_plant", "summary", "health_status", "plant", "problems", "care_tips"],
+  additionalProperties: false,
+};
+
+// ===== storage =====
+/**
+ * storage.js — persistența locală a aplicației.
+ *
+ * Toate datele (cheia API, tema, istoricul analizelor) sunt salvate
+ * exclusiv în localStorage, pe dispozitivul utilizatorului.
+ */
+
+const KEYS = {
+  apiKey: "plantdoc.apiKey",
+  theme: "plantdoc.theme",
+  history: "plantdoc.history",
+};
+
+/* ---------- Cheia API ---------- */
+
+function getApiKey() {
+  return localStorage.getItem(KEYS.apiKey) ?? "";
+}
+
+function setApiKey(key) {
+  if (key) {
+    localStorage.setItem(KEYS.apiKey, key);
+  } else {
+    localStorage.removeItem(KEYS.apiKey);
+  }
+}
+
+/* ---------- Tema (luminos / întunecat) ---------- */
+
+/** Tema salvată, sau preferința sistemului dacă nu există una salvată. */
+function getTheme() {
+  const saved = localStorage.getItem(KEYS.theme);
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function setTheme(theme) {
+  localStorage.setItem(KEYS.theme, theme);
+}
+
+/* ---------- Istoricul analizelor ---------- */
+
+/**
+ * @typedef {object} HistoryEntry
+ * @property {string} id - identificator unic
+ * @property {number} date - timestamp (ms)
+ * @property {string} thumbnail - data-URL cu miniatura imaginii
+ * @property {object} result - diagnosticul complet (RESPONSE_SCHEMA)
+ */
+
+/** @returns {HistoryEntry[]} istoricul, cel mai recent primul */
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(KEYS.history)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Adaugă o analiză în istoric. Păstrăm maximum MAX_HISTORY_ITEMS intrări
+ * pentru a nu depăși limita de spațiu a localStorage (~5 MB).
+ * @param {HistoryEntry} entry
+ */
+function addToHistory(entry) {
+  const history = [entry, ...getHistory()].slice(0, MAX_HISTORY_ITEMS);
+  try {
+    localStorage.setItem(KEYS.history, JSON.stringify(history));
+  } catch {
+    // Spațiu insuficient: eliminăm intrări vechi până când salvarea reușește.
+    while (history.length > 1) {
+      history.pop();
+      try {
+        localStorage.setItem(KEYS.history, JSON.stringify(history));
+        return;
+      } catch {
+        /* încercăm cu și mai puține intrări */
+      }
+    }
+  }
+}
+
+/** @returns {HistoryEntry | undefined} */
+function getHistoryEntry(id) {
+  return getHistory().find((entry) => entry.id === id);
+}
+
+function removeHistoryEntry(id) {
+  const history = getHistory().filter((entry) => entry.id !== id);
+  localStorage.setItem(KEYS.history, JSON.stringify(history));
+}
+
+function clearHistory() {
+  localStorage.removeItem(KEYS.history);
+}
+
+// ===== image =====
+/**
+ * image.js — procesarea imaginilor în browser.
+ *
+ * Înainte de trimiterea către API, imaginea este redimensionată
+ * (latura lungă la maximum MAX_IMAGE_SIZE px) și recomprimată ca JPEG.
+ * Asta reduce costul și timpul de analiză fără a pierde detalii utile.
+ */
+
+/**
+ * Citește un fișier imagine și îl pregătește pentru analiză.
+ *
+ * @param {File} file - fișierul selectat de utilizator
+ * @returns {Promise<{dataUrl: string, base64: string, mediaType: string, thumbnail: string}>}
+ *   dataUrl    - imaginea redimensionată, pentru previzualizare
+ *   base64     - conținutul base64 (fără prefix), pentru API
+ *   mediaType  - tipul MIME rezultat (image/jpeg)
+ *   thumbnail  - miniatură mică pentru istoric
+ */
+async function prepareImage(file) {
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Fișierul selectat nu este o imagine. Alege o fotografie (JPG, PNG, WebP…).");
+  }
+
+  const image = await loadImage(file);
+
+  const dataUrl = drawScaled(image, MAX_IMAGE_SIZE, 0.85);
+  const thumbnail = drawScaled(image, 320, 0.6);
+
+  return {
+    dataUrl,
+    base64: dataUrl.split(",")[1],
+    mediaType: "image/jpeg",
+    thumbnail,
+  };
+}
+
+/**
+ * Încarcă un fișier într-un element <img>.
+ * @param {File} file
+ * @returns {Promise<HTMLImageElement>}
+ */
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Imaginea nu a putut fi citită. Încearcă alt fișier."));
+    };
+    img.src = url;
+  });
+}
+
+/**
+ * Desenează imaginea pe un canvas, redimensionată proporțional astfel
+ * încât latura cea mai lungă să nu depășească maxSize.
+ *
+ * @param {HTMLImageElement} image
+ * @param {number} maxSize - latura maximă în pixeli
+ * @param {number} quality - calitatea JPEG (0-1)
+ * @returns {string} data-URL JPEG
+ */
+function drawScaled(image, maxSize, quality) {
+  const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+  const width = Math.round(image.width * scale);
+  const height = Math.round(image.height * scale);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+  // Fundal alb pentru imaginile PNG cu transparență.
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+  ctx.drawImage(image, 0, 0, width, height);
+
+  return canvas.toDataURL("image/jpeg", quality);
+}
+
+// ===== api =====
+/**
+ * api.js — comunicarea cu API-ul Anthropic (Claude).
+ *
+ * Aplicația rulează integral în browser, deci apelăm API-ul prin fetch
+ * cu antetul special `anthropic-dangerous-direct-browser-access`, care
+ * activează CORS. Cheia API aparține utilizatorului și este stocată
+ * doar local (vezi storage.js). Pentru o aplicație publică cu mulți
+ * utilizatori, mută acest apel într-un mic backend (vezi README).
+ */
+
+/** Eroare specifică aplicației, cu mesaj prietenos pentru utilizator. */
+class AnalysisError extends Error {}
+
+/**
+ * Trimite imaginea la Claude și întoarce diagnosticul structurat.
+ *
+ * @param {string} base64Data - imaginea codificată base64 (fără prefixul data:)
+ * @param {string} mediaType - tipul MIME al imaginii, ex. "image/jpeg"
+ * @param {string} apiKey - cheia API Anthropic a utilizatorului
+ * @returns {Promise<object>} diagnosticul conform RESPONSE_SCHEMA
+ */
+async function analyzePlant(base64Data, mediaType, apiKey) {
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": API_VERSION,
+        // Permite apelarea API-ului direct din browser (CORS).
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: MAX_TOKENS,
+        system: SYSTEM_PROMPT,
+        // Gândire adaptivă: modelul decide singur cât raționament e necesar.
+        thinking: { type: "adaptive" },
+        // Structured outputs: răspunsul respectă garantat schema noastră.
+        output_config: {
+          format: { type: "json_schema", schema: RESPONSE_SCHEMA },
+        },
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "image",
+                source: { type: "base64", media_type: mediaType, data: base64Data },
+              },
+              {
+                type: "text",
+                text: "Analizează această plantă și oferă diagnosticul complet.",
+              },
+            ],
+          },
+        ],
+      }),
+    });
+  } catch {
+    // fetch aruncă doar la probleme de rețea (offline, DNS, CORS blocat).
+    throw new AnalysisError(
+      "Nu m-am putut conecta la serverul de analiză. Verifică conexiunea la internet și încearcă din nou."
+    );
+  }
+
+  if (!response.ok) {
+    throw new AnalysisError(await friendlyHttpError(response));
+  }
+
+  const data = await response.json();
+
+  // Modelul poate refuza analiza din motive de siguranță.
+  if (data.stop_reason === "refusal") {
+    throw new AnalysisError(
+      "Analiza nu a putut fi finalizată pentru această imagine. Încearcă o altă fotografie a plantei."
+    );
+  }
+
+  // Răspunsul a fost tăiat de limita de tokeni — JSON-ul poate fi incomplet.
+  if (data.stop_reason === "max_tokens") {
+    throw new AnalysisError(
+      "Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou cu o imagine mai simplă."
+    );
+  }
+
+  // Cu structured outputs, primul bloc text conține JSON valid conform schemei.
+  const textBlock = data.content.find((block) => block.type === "text");
+  if (!textBlock) {
+    throw new AnalysisError("Nu am primit un răspuns valid de la AI. Încearcă din nou.");
+  }
+
+  try {
+    return JSON.parse(textBlock.text);
+  } catch {
+    throw new AnalysisError("Răspunsul AI nu a putut fi interpretat. Încearcă din nou.");
+  }
+}
+
+/**
+ * Transformă erorile HTTP ale API-ului în mesaje clare, în română.
+ * @param {Response} response
+ * @returns {Promise<string>}
+ */
+async function friendlyHttpError(response) {
+  // Încercăm să citim tipul de eroare din corpul răspunsului.
+  let apiType = "";
+  let apiMessage = "";
+  try {
+    const body = await response.json();
+    apiType = body?.error?.type ?? "";
+    apiMessage = body?.error?.message ?? "";
+  } catch {
+    /* corpul nu era JSON — folosim doar codul de stare */
+  }
+
+  switch (response.status) {
+    case 401:
+      return "Cheia API nu este validă. Deschide Setările (rotița din dreapta sus) și verifică cheia introdusă.";
+    case 403:
+      return "Cheia API nu are permisiunea necesară pentru acest model. Verifică setările contului tău Anthropic.";
+    case 404:
+      return "Modelul AI solicitat nu a fost găsit. Este posibil ca aplicația să necesite o actualizare.";
+    case 413:
+      return "Imaginea este prea mare. Încearcă o fotografie cu rezoluție mai mică.";
+    case 429:
+      return "Ai trimis prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou.";
+    case 529:
+      return "Serverul de analiză este momentan supraîncărcat. Încearcă din nou în câteva minute.";
+    default:
+      if (response.status >= 500) {
+        return "Serverul de analiză a întâmpinat o eroare temporară. Încearcă din nou în câteva minute.";
+      }
+      if (apiType === "invalid_request_error" && apiMessage) {
+        return `Cererea a fost respinsă de server: ${apiMessage}`;
+      }
+      return "A apărut o eroare neașteptată la analiză. Încearcă din nou.";
+  }
+}
+
+// ===== ui =====
+/**
+ * ui.js — generarea interfeței pentru rezultate și istoric.
+ *
+ * Toate elementele sunt construite prin DOM API (nu prin innerHTML cu
+ * date externe), astfel încât conținutul venit de la AI să nu poată
+ * injecta cod în pagină.
+ */
+
+/* ---------- Utilitare ---------- */
+
+/** Creează un element cu clasă și text opționale. */
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/** Formatează un timestamp în română: „17 iulie 2026, 14:30". */
+function formatDate(timestamp) {
+  return new Date(timestamp).toLocaleString("ro-RO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** Etichete în română pentru starea de sănătate + stilul insignei. */
+const HEALTH_LABELS = {
+  sanatoasa: { text: "Plantă sănătoasă", badge: "badge-ok" },
+  probleme_minore: { text: "Probleme minore", badge: "badge-warn" },
+  probleme_moderate: { text: "Probleme moderate", badge: "badge-warn" },
+  probleme_grave: { text: "Probleme grave", badge: "badge-danger" },
+};
+
+/** Etichete în română pentru gravitatea unei probleme. */
+const SEVERITY_LABELS = {
+  scazuta: { text: "Gravitate scăzută", badge: "badge-ok" },
+  medie: { text: "Gravitate medie", badge: "badge-warn" },
+  ridicata: { text: "Gravitate ridicată", badge: "badge-danger" },
+};
+
+/** Construiește o bară vizuală de încredere (0-100%). */
+function confidenceBar(value, label) {
+  const wrap = el("div", "confidence");
+  const track = el("div", "confidence-track");
+  const fill = el("div", "confidence-fill");
+  track.appendChild(fill);
+  wrap.append(track, el("span", "confidence-label", `${label}: ${value}%`));
+  // Lățimea se setează după inserarea în DOM, ca animația să fie vizibilă.
+  requestAnimationFrame(() => {
+    fill.style.width = `${Math.max(0, Math.min(100, value))}%`;
+  });
+  return wrap;
+}
+
+/** Construiește o listă (ul) dintr-un șir de texte. */
+function list(items, className) {
+  const ul = el("ul", className);
+  for (const item of items) ul.appendChild(el("li", "", item));
+  return ul;
+}
+
+/* ---------- Afișarea rezultatului ---------- */
+
+/**
+ * Afișează diagnosticul complet în containerul de rezultate.
+ * @param {HTMLElement} container
+ * @param {{date: number, thumbnail: string, result: object}} entry
+ */
+function renderResult(container, entry) {
+  const { result } = entry;
+  container.replaceChildren();
+
+  /* --- Cardul de antet: imagine + specie + stare generală --- */
+  const header = el("article", "result-card");
+  const headerGrid = el("div", "result-header");
+
+  const img = el("img");
+  img.src = entry.thumbnail;
+  img.alt = "Fotografia plantei analizate";
+  headerGrid.appendChild(img);
+
+  const info = el("div");
+  info.appendChild(el("p", "result-date", formatDate(entry.date)));
+
+  if (!result.is_plant) {
+    info.appendChild(el("h2", "plant-name", "Nu am detectat o plantă"));
+  } else if (result.plant?.detected) {
+    info.appendChild(el("h2", "plant-name", result.plant.common_name));
+    info.appendChild(el("p", "plant-latin", result.plant.scientific_name));
+  } else {
+    info.appendChild(el("h2", "plant-name", "Specie neidentificată"));
+  }
+
+  const badges = el("div", "badges-row");
+  if (result.is_plant) {
+    const health = HEALTH_LABELS[result.health_status] ?? HEALTH_LABELS.probleme_minore;
+    badges.appendChild(el("span", `badge ${health.badge}`, health.text));
+    if (result.plant?.detected) {
+      badges.appendChild(
+        el("span", "badge badge-blue", `Identificare: ${result.plant.confidence}% încredere`)
+      );
+    }
+  }
+  info.appendChild(badges);
+  headerGrid.appendChild(info);
+  header.appendChild(headerGrid);
+
+  if (result.summary) {
+    header.appendChild(el("p", "result-summary", result.summary));
+  }
+  container.appendChild(header);
+
+  if (!result.is_plant) return;
+
+  /* --- Câte un card pentru fiecare problemă detectată --- */
+  for (const problem of result.problems ?? []) {
+    const card = el("article", `result-card problem-card severity-${problem.severity}`);
+
+    const titleRow = el("div", "problem-title-row");
+    titleRow.appendChild(el("h3", "problem-title", problem.title));
+    const severity = SEVERITY_LABELS[problem.severity] ?? SEVERITY_LABELS.medie;
+    titleRow.appendChild(el("span", `badge ${severity.badge}`, severity.text));
+    card.appendChild(titleRow);
+
+    card.appendChild(el("p", "problem-desc", problem.description));
+    card.appendChild(confidenceBar(problem.confidence, "Nivel de încredere"));
+
+    card.appendChild(el("h4", "result-subheading", "Cauza probabilă"));
+    card.appendChild(list(problem.causes, "result-list"));
+
+    card.appendChild(el("h4", "result-subheading", "Cum rezolvi problema"));
+    card.appendChild(list(problem.solutions, "result-list checklist"));
+
+    const recovery = el("div", "recovery-row");
+    recovery.append("⏳ ", el("span", "", `Timp estimat de recuperare: ${problem.recovery_time}`));
+    card.appendChild(recovery);
+
+    container.appendChild(card);
+  }
+
+  /* --- Recomandări generale de îngrijire --- */
+  if (result.care_tips?.length) {
+    const care = el("article", "result-card");
+    care.appendChild(el("h3", "problem-title", "Recomandări de îngrijire"));
+    if (result.plant?.detected) {
+      care.appendChild(
+        el("p", "problem-desc", `Sfaturi adaptate pentru ${result.plant.common_name}.`)
+      );
+    }
+    care.appendChild(list(result.care_tips, "result-list checklist"));
+    container.appendChild(care);
+  }
+}
+
+/* ---------- Afișarea istoricului ---------- */
+
+/**
+ * Afișează lista analizelor salvate.
+ * @param {HTMLElement} container
+ * @param {import("./storage.js").HistoryEntry[]} history
+ * @param {(id: string) => void} onOpen - apelat la click pe o intrare
+ */
+function renderHistory(container, history, onOpen) {
+  container.replaceChildren();
+
+  for (const entry of history) {
+    const card = el("button", "history-card");
+    card.type = "button";
+
+    const img = el("img");
+    img.src = entry.thumbnail;
+    img.alt = "";
+    img.loading = "lazy";
+    card.appendChild(img);
+
+    const body = el("div", "history-card-body");
+    const title = entry.result.plant?.detected
+      ? entry.result.plant.common_name
+      : entry.result.is_plant
+        ? "Specie neidentificată"
+        : "Fără plantă detectată";
+    body.appendChild(el("p", "history-card-title", title));
+    body.appendChild(el("p", "history-card-sub", formatDate(entry.date)));
+
+    if (entry.result.is_plant) {
+      const health = HEALTH_LABELS[entry.result.health_status] ?? HEALTH_LABELS.probleme_minore;
+      body.appendChild(el("span", `badge ${health.badge}`, health.text));
+    }
+
+    card.appendChild(body);
+    card.addEventListener("click", () => onOpen(entry.id));
+    container.appendChild(card);
+  }
+}
+
+/* ---------- Text pentru distribuire ---------- */
+
+/**
+ * Construiește un rezumat text al diagnosticului, pentru Web Share API
+ * sau pentru copiere în clipboard.
+ * @param {object} result
+ * @returns {string}
+ */
+function buildShareText(result) {
+  const lines = ["🌿 Diagnostic PlantDoc", ""];
+
+  if (result.plant?.detected) {
+    lines.push(`Plantă: ${result.plant.common_name} (${result.plant.scientific_name})`);
+  }
+  lines.push(result.summary, "");
+
+  for (const problem of result.problems ?? []) {
+    lines.push(`⚠️ ${problem.title} (încredere: ${problem.confidence}%)`);
+    lines.push(`Cauze probabile: ${problem.causes.join("; ")}`);
+    lines.push(`Rezolvare: ${problem.solutions.join("; ")}`);
+    lines.push(`Recuperare estimată: ${problem.recovery_time}`, "");
+  }
+
+  return lines.join("\n").trim();
+}
+
+// ===== shim namespace storage =====
+const storage = { getApiKey, setApiKey, getTheme, setTheme, getHistory, addToHistory, getHistoryEntry, removeHistoryEntry, clearHistory };
+
+// ===== app =====
+/**
+ * app.js — punctul de intrare al aplicației PlantDoc.
+ *
+ * Leagă interfața de module: captura imaginii (image.js), apelul AI
+ * (api.js), persistența locală (storage.js) și randarea (ui.js).
+ */
+
+
+
+
+/* ---------- Referințe DOM ---------- */
+
+const $ = (id) => document.getElementById(id);
+
+const views = {
+  capture: $("captureView"),
+  result: $("resultView"),
+  history: $("historyView"),
+};
+
+const dom = {
+  // captură
+  dropZone: $("dropZone"),
+  captureEmpty: $("captureEmpty"),
+  capturePreview: $("capturePreview"),
+  captureLoading: $("captureLoading"),
+  previewImage: $("previewImage"),
+  cameraBtn: $("cameraBtn"),
+  galleryBtn: $("galleryBtn"),
+  cameraInput: $("cameraInput"),
+  galleryInput: $("galleryInput"),
+  analyzeBtn: $("analyzeBtn"),
+  changeImageBtn: $("changeImageBtn"),
+  loadingStep: $("loadingStep"),
+  progressFill: $("progressFill"),
+  errorBox: $("errorBox"),
+  errorMessage: $("errorMessage"),
+  // rezultat
+  resultContent: $("resultContent"),
+  backBtn: $("backBtn"),
+  shareBtn: $("shareBtn"),
+  pdfBtn: $("pdfBtn"),
+  // istoric
+  historyBtn: $("historyBtn"),
+  historyBackBtn: $("historyBackBtn"),
+  historyList: $("historyList"),
+  historyEmpty: $("historyEmpty"),
+  clearHistoryBtn: $("clearHistoryBtn"),
+  // antet & dialoguri
+  brandLink: $("brandLink"),
+  themeBtn: $("themeBtn"),
+  settingsBtn: $("settingsBtn"),
+  settingsDialog: $("settingsDialog"),
+  apiKeyInput: $("apiKeyInput"),
+  saveSettingsBtn: $("saveSettingsBtn"),
+};
+
+/* ---------- Starea aplicației ---------- */
+
+/** Imaginea pregătită pentru analiză (rezultatul prepareImage). */
+let currentImage = null;
+
+/** Analiza afișată în acest moment pe ecranul de rezultate. */
+let currentEntry = null;
+
+/** Timer-ul care animă pașii indicatorului de progres. */
+let progressTimer = null;
+
+/* ---------- Navigarea între ecrane ---------- */
+
+function showView(name) {
+  for (const [key, view] of Object.entries(views)) {
+    view.classList.toggle("hidden", key !== name);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Tema luminoasă / întunecată ---------- */
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+
+applyTheme(storage.getTheme());
+
+dom.themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  storage.setTheme(next);
+});
+
+/* ---------- Selectarea imaginii ---------- */
+
+dom.cameraBtn.addEventListener("click", () => dom.cameraInput.click());
+dom.galleryBtn.addEventListener("click", () => dom.galleryInput.click());
+dom.cameraInput.addEventListener("change", () => handleFile(dom.cameraInput.files[0]));
+dom.galleryInput.addEventListener("change", () => handleFile(dom.galleryInput.files[0]));
+
+// Suport drag & drop pe desktop.
+dom.dropZone.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  dom.dropZone.classList.add("drag-over");
+});
+dom.dropZone.addEventListener("dragleave", () => dom.dropZone.classList.remove("drag-over"));
+dom.dropZone.addEventListener("drop", (event) => {
+  event.preventDefault();
+  dom.dropZone.classList.remove("drag-over");
+  handleFile(event.dataTransfer.files[0]);
+});
+
+/**
+ * Pregătește fișierul selectat și afișează previzualizarea.
+ * @param {File | undefined} file
+ */
+async function handleFile(file) {
+  if (!file) return;
+  hideError();
+
+  try {
+    currentImage = await prepareImage(file);
+  } catch (error) {
+    showError(error.message);
+    return;
+  }
+
+  dom.previewImage.src = currentImage.dataUrl;
+  dom.captureEmpty.classList.add("hidden");
+  dom.captureLoading.classList.add("hidden");
+  dom.capturePreview.classList.remove("hidden");
+
+  // Resetăm input-urile ca aceeași imagine să poată fi aleasă din nou.
+  dom.cameraInput.value = "";
+  dom.galleryInput.value = "";
+}
+
+dom.changeImageBtn.addEventListener("click", () => {
+  currentImage = null;
+  dom.capturePreview.classList.add("hidden");
+  dom.captureEmpty.classList.remove("hidden");
+  hideError();
+});
+
+/* ---------- Analiza ---------- */
+
+/** Pașii afișați în timpul analizei (doar informativ, pentru utilizator). */
+const LOADING_STEPS = [
+  "Pregătesc imaginea…",
+  "Trimit fotografia către AI…",
+  "Examinez frunzele și tulpina…",
+  "Caut semne de boli și dăunători…",
+  "Identific specia plantei…",
+  "Formulez recomandările…",
+];
+
+function startProgress() {
+  let step = 0;
+  dom.loadingStep.textContent = LOADING_STEPS[0];
+  dom.progressFill.style.width = "8%";
+
+  progressTimer = setInterval(() => {
+    step = Math.min(step + 1, LOADING_STEPS.length - 1);
+    dom.loadingStep.textContent = LOADING_STEPS[step];
+    // Progresul crește treptat dar nu ajunge la 100% până la răspuns.
+    const percent = 8 + (step / (LOADING_STEPS.length - 1)) * 80;
+    dom.progressFill.style.width = `${percent}%`;
+  }, 2600);
+}
+
+function stopProgress() {
+  clearInterval(progressTimer);
+  progressTimer = null;
+  dom.progressFill.style.width = "100%";
+}
+
+dom.analyzeBtn.addEventListener("click", async () => {
+  if (!currentImage) return;
+
+  // Fără cheie API nu putem analiza — deschidem direct setările.
+  const apiKey = storage.getApiKey();
+  if (!apiKey) {
+    showError("Pentru analiză este nevoie de o cheie API Anthropic. Introdu-o în fereastra de setări.");
+    openSettings();
+    return;
+  }
+
+  hideError();
+  dom.capturePreview.classList.add("hidden");
+  dom.captureLoading.classList.remove("hidden");
+  startProgress();
+
+  try {
+    const result = await analyzePlant(currentImage.base64, currentImage.mediaType, apiKey);
+
+    // Salvăm analiza în istoricul local.
+    const entry = {
+      id: crypto.randomUUID(),
+      date: Date.now(),
+      thumbnail: currentImage.thumbnail,
+      result,
+    };
+    storage.addToHistory(entry);
+
+    stopProgress();
+    openResult(entry);
+
+    // Reset pentru următoarea analiză.
+    currentImage = null;
+    dom.capturePreview.classList.add("hidden");
+    dom.captureEmpty.classList.remove("hidden");
+  } catch (error) {
+    stopProgress();
+    dom.capturePreview.classList.remove("hidden");
+    showError(
+      error instanceof AnalysisError
+        ? error.message
+        : "A apărut o eroare neașteptată. Încearcă din nou."
+    );
+  } finally {
+    dom.captureLoading.classList.add("hidden");
+  }
+});
+
+/* ---------- Ecranul de rezultate ---------- */
+
+function openResult(entry) {
+  currentEntry = entry;
+  renderResult(dom.resultContent, entry);
+  showView("result");
+}
+
+dom.backBtn.addEventListener("click", () => showView("capture"));
+dom.brandLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  showView("capture");
+});
+
+// „Descarcă PDF" folosește dialogul de tipărire al browserului:
+// stilurile @media print izolează doar raportul de diagnostic.
+dom.pdfBtn.addEventListener("click", () => window.print());
+
+// Distribuire: Web Share API pe mobil, copiere în clipboard ca alternativă.
+dom.shareBtn.addEventListener("click", async () => {
+  if (!currentEntry) return;
+  const text = buildShareText(currentEntry.result);
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Diagnostic PlantDoc", text });
+    } catch {
+      /* utilizatorul a anulat distribuirea — nu e o eroare */
+    }
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    const original = dom.shareBtn.innerHTML;
+    dom.shareBtn.textContent = "✓ Copiat în clipboard";
+    setTimeout(() => (dom.shareBtn.innerHTML = original), 2000);
+  } catch {
+    showError("Distribuirea nu este disponibilă pe acest dispozitiv.");
+  }
+});
+
+/* ---------- Istoric ---------- */
+
+function openHistory() {
+  const history = storage.getHistory();
+  renderHistory(dom.historyList, history, (id) => {
+    const entry = storage.getHistoryEntry(id);
+    if (entry) openResult(entry);
+  });
+  dom.historyEmpty.classList.toggle("hidden", history.length > 0);
+  dom.clearHistoryBtn.classList.toggle("hidden", history.length === 0);
+  showView("history");
+}
+
+dom.historyBtn.addEventListener("click", openHistory);
+dom.historyBackBtn.addEventListener("click", () => showView("capture"));
+
+dom.clearHistoryBtn.addEventListener("click", () => {
+  if (confirm("Sigur vrei să ștergi tot istoricul analizelor?")) {
+    storage.clearHistory();
+    openHistory();
+  }
+});
+
+/* ---------- Setări ---------- */
+
+function openSettings() {
+  dom.apiKeyInput.value = storage.getApiKey();
+  dom.settingsDialog.showModal();
+}
+
+dom.settingsBtn.addEventListener("click", openSettings);
+
+dom.settingsDialog.addEventListener("close", () => {
+  if (dom.settingsDialog.returnValue === "save") {
+    storage.setApiKey(dom.apiKeyInput.value.trim());
+    hideError();
+  }
+});
+
+/* ---------- Mesaje de eroare ---------- */
+
+function showError(message) {
+  dom.errorMessage.textContent = message;
+  dom.errorBox.classList.remove("hidden");
+}
+
+function hideError() {
+  dom.errorBox.classList.add("hidden");
+}
+
+})();
+</script>
+</body>
+</html>
