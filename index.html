@@ -822,13 +822,11 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
   inset: -2px;
   border-radius: 50%;
   padding: 2px;
-  background: var(--grad-conic);
-  background-size: 200% 200%;
+  background: var(--grad);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask-composite: exclude;
-  animation: grad-spin 4s linear infinite;
 }
 .icon-btn-ai:hover { color: var(--neon); transform: translateY(-1px) scale(1.05); }
 
@@ -836,7 +834,6 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
   0%, 100% { box-shadow: 0 0 0 0 var(--neon-glow); }
   50% { box-shadow: 0 0 16px 2px var(--neon-glow); }
 }
-@keyframes grad-spin { to { transform: rotate(1turn); } }
 
 /* Text cu gradient animat care „curge" */
 .grad-text {
@@ -871,14 +868,12 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: var(--grad-conic);
-  background-size: 200% 200%;
+  background: var(--grad);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask-composite: exclude;
-  opacity: 0.6;
-  animation: grad-spin 8s linear infinite;
+  opacity: 0.55;
   pointer-events: none;
 }
 .search-card + .search-card { margin-top: 1.1rem; }
@@ -893,6 +888,8 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
   margin: 0 0 0.7rem;
 }
 .field-label .muted { color: var(--text-soft); font-weight: 500; font-style: normal; }
+.sub-label { color: var(--text-soft); font-size: 0.9rem; margin: -0.3rem 0 1rem; }
+.sub-label strong { color: var(--green); }
 .step-badge {
   display: grid;
   place-items: center;
@@ -1222,14 +1219,13 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
         </div>
       </div>
 
-      <!-- Pas 2: descriere liberă + simptome (apare după alegerea plantei) -->
+      <!-- Pas 2: ce observi (text liber + simptome, împreună; apare după alegerea plantei) -->
       <div class="glow-card search-card hidden" id="searchStep2">
-        <label class="field-label" for="freeTextInput">
-          <span class="step-badge">2</span> Scrie tu ce se întâmplă <em class="muted">(opțional)</em>
-        </label>
+        <p class="field-label"><span class="step-badge">2</span> Spune-ne ce observi</p>
+        <p class="sub-label">Scrie tu ce se întâmplă <strong>sau</strong> bifează cel puțin un simptom mai jos.</p>
+
         <textarea id="freeTextInput" class="free-text" rows="2" placeholder="Ex: de o săptămână frunzele de jos se îngălbenesc și cad, deși o ud des…"></textarea>
 
-        <p class="field-label"><span class="step-badge">3</span> Ce observi la plantă?</p>
         <div class="symptom-grid" id="symptomGrid"></div>
 
         <button class="btn btn-primary btn-lg btn-ai" id="diagnoseBtn">
@@ -2872,6 +2868,13 @@ dom.diagnoseBtn.addEventListener("click", async () => {
   }
   if (!chosenPlant) {
     showSearchError("Alege întâi o plantă din listă sau scrie numele ei.");
+    return;
+  }
+
+  // Obligatoriu: fie descriere scrisă de mână, fie cel puțin un simptom bifat.
+  const hasFreeText = dom.freeTextInput.value.trim().length > 0;
+  if (!hasFreeText && selectedSymptoms.size === 0) {
+    showSearchError("Scrie tu ce observi sau bifează cel puțin un simptom.");
     return;
   }
 
