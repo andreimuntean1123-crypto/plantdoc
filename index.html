@@ -34,6 +34,19 @@
 
   /* Efect de sticlă (liquid glass) — folosit pe carduri și antet */
   --glass-blur: blur(18px) saturate(150%);
+
+  /* Gradient neon „AI" — folosit pe margini, text și butoane animate */
+  --grad: linear-gradient(115deg, #2fd07d, #1fb6c9, #3a7ca5, #2fd07d);
+  --grad-conic: conic-gradient(from 0deg, #2fd07d, #1fb6c9, #3a7ca5, #7ed09e, #2fd07d);
+}
+
+html[data-theme="light"] {
+  --neon: #1fb6a0;
+  --neon-glow: rgba(31, 182, 160, 0.55);
+}
+html[data-theme="dark"] {
+  --neon: #4dffc3;
+  --neon-glow: rgba(77, 255, 195, 0.5);
 }
 
 html[data-theme="light"] {
@@ -792,12 +805,260 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
 .chat-send:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); }
 .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* ============================================================
+   Căutare rapidă — liquid glass + neon + gradient, multe animații
+   ============================================================ */
+
+/* Butonul „AI" din antet: halou neon pulsatoriu + margine gradient rotativă */
+.icon-btn-ai {
+  position: relative;
+  color: var(--neon);
+  border-color: color-mix(in srgb, var(--neon) 45%, transparent);
+  animation: ai-pulse 2.4s ease-in-out infinite;
+}
+.icon-btn-ai::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--grad-conic);
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: grad-spin 4s linear infinite;
+}
+.icon-btn-ai:hover { color: var(--neon); transform: translateY(-1px) scale(1.05); }
+
+@keyframes ai-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--neon-glow); }
+  50% { box-shadow: 0 0 16px 2px var(--neon-glow); }
+}
+@keyframes grad-spin { to { transform: rotate(1turn); } }
+
+/* Text cu gradient animat care „curge" */
+.grad-text {
+  background: var(--grad);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  animation: grad-flow 6s ease infinite;
+}
+.grad-text em { color: transparent; }
+@keyframes grad-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card cu margine gradient neon animată (peste sticlă) */
+.glow-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--glass-shadow);
+  animation: view-in 340ms ease both;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--grad-conic);
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.6;
+  animation: grad-spin 8s linear infinite;
+  pointer-events: none;
+}
+.search-card + .search-card { margin-top: 1.1rem; }
+.search-card { margin-top: 1.1rem; }
+
+/* Etichetele pașilor */
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  margin: 0 0 0.7rem;
+}
+.field-label .muted { color: var(--text-soft); font-weight: 500; font-style: normal; }
+.step-badge {
+  display: grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--grad);
+  background-size: 180% 180%;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  animation: grad-flow 5s ease infinite;
+}
+
+/* Câmpul de căutare cu iconiță */
+.search-input-wrap { position: relative; }
+.search-input-icon {
+  position: absolute;
+  left: 0.9rem; top: 50%;
+  transform: translateY(-50%);
+  width: 20px; height: 20px;
+  color: var(--neon);
+  pointer-events: none;
+}
+#plantSearchInput {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+#plantSearchInput:focus {
+  outline: none;
+  border-color: var(--neon);
+  box-shadow: 0 0 0 4px var(--neon-glow);
+}
+
+/* Lista de autocomplete — sticlă, apariție în cascadă */
+.autocomplete { position: relative; }
+.autocomplete-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.autocomplete-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+  animation: item-drop 260ms ease both;
+}
+.autocomplete-item:nth-child(1) { animation-delay: 0.02s; }
+.autocomplete-item:nth-child(2) { animation-delay: 0.05s; }
+.autocomplete-item:nth-child(3) { animation-delay: 0.08s; }
+.autocomplete-item:nth-child(4) { animation-delay: 0.11s; }
+.autocomplete-item:nth-child(5) { animation-delay: 0.14s; }
+.autocomplete-item:nth-child(6) { animation-delay: 0.17s; }
+.autocomplete-item:nth-child(7) { animation-delay: 0.20s; }
+.autocomplete-item:nth-child(8) { animation-delay: 0.23s; }
+.autocomplete-item:hover { background: var(--green-soft); }
+.ac-name { font-weight: 700; }
+.ac-latin { font-size: 0.82rem; color: var(--text-soft); font-style: italic; }
+@keyframes item-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Câmpul de text liber */
+.free-text {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  margin-bottom: 1.25rem;
+}
+.free-text:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 4px var(--neon-glow); }
+
+/* Grila de simptome — chips cu glow neon, apariție în cascadă */
+.symptom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.symptom-chip {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition), color var(--transition);
+  animation: chip-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.symptom-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon);
+  color: var(--text);
+  box-shadow: 0 0 14px var(--neon-glow);
+}
+.symptom-chip.selected {
+  color: #fff;
+  border-color: transparent;
+  background: var(--grad);
+  background-size: 180% 180%;
+  animation: grad-flow 4s ease infinite, chip-pop 300ms ease;
+  box-shadow: 0 0 16px var(--neon-glow);
+}
+html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
+@keyframes chip-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chip-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Butonul „AI" cu gradient animat + shimmer */
+.btn-ai {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad);
+  background-size: 200% 200%;
+  animation: grad-flow 5s ease infinite;
+  box-shadow: 0 6px 22px var(--neon-glow);
+}
+.btn-ai::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
 /* ---------- Stiluri pentru tipărire (Descarcă PDF) ---------- */
 @media print {
   .app-header, .app-footer, .no-print { display: none !important; }
   body { background: #fff; color: #111; }
   .view { padding: 0; animation: none; }
-  #captureView, #historyView { display: none !important; }
+  #captureView, #historyView, #searchView { display: none !important; }
   #resultView { display: block !important; }
   .result-card {
     box-shadow: none;
@@ -826,6 +1087,9 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
         <span class="brand-name">Plant<em>Doc</em></span>
       </a>
       <nav class="header-actions">
+        <button class="icon-btn icon-btn-ai" id="searchBtn" title="Căutare rapidă" aria-label="Căutare rapidă a plantei">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/><path d="M11 8c-1.5 0-2.5 1-2.5 2.5C10 10.5 11 9.5 11 8Z"/><path d="M11 8c1.5 0 2.5 1 2.5 2.5C12 10.5 11 9.5 11 8Z"/></svg>
+        </button>
         <button class="icon-btn" id="historyBtn" title="Istoric analize" aria-label="Istoric analize">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
         </button>
@@ -930,6 +1194,64 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
       </div>
     </section>
 
+    <!-- ===================== Ecranul de căutare rapidă (fără poză) ===================== -->
+    <section id="searchView" class="view hidden">
+      <div class="result-toolbar no-print">
+        <button class="btn btn-ghost" id="searchBackBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Înapoi
+        </button>
+      </div>
+
+      <div class="hero">
+        <h1 class="grad-text">Caută planta ta<br><em>și află ce o supără.</em></h1>
+        <p class="hero-sub">Fără poză — alege planta, spune-ne ce observi, iar AI-ul îți dă cauza cea mai probabilă.</p>
+      </div>
+
+      <!-- Pas 1: alegerea plantei cu autocomplete -->
+      <div class="glow-card search-card">
+        <label class="field-label" for="plantSearchInput">
+          <span class="step-badge">1</span> Ce plantă ai?
+        </label>
+        <div class="autocomplete">
+          <div class="search-input-wrap">
+            <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg>
+            <input type="text" id="plantSearchInput" placeholder="Scrie: ficus, roșie, orhidee…" autocomplete="off" spellcheck="false">
+          </div>
+          <ul class="autocomplete-list hidden" id="plantSuggestions"></ul>
+        </div>
+      </div>
+
+      <!-- Pas 2: descriere liberă + simptome (apare după alegerea plantei) -->
+      <div class="glow-card search-card hidden" id="searchStep2">
+        <label class="field-label" for="freeTextInput">
+          <span class="step-badge">2</span> Scrie tu ce se întâmplă <em class="muted">(opțional)</em>
+        </label>
+        <textarea id="freeTextInput" class="free-text" rows="2" placeholder="Ex: de o săptămână frunzele de jos se îngălbenesc și cad, deși o ud des…"></textarea>
+
+        <p class="field-label"><span class="step-badge">3</span> Ce observi la plantă?</p>
+        <div class="symptom-grid" id="symptomGrid"></div>
+
+        <button class="btn btn-primary btn-lg btn-ai" id="diagnoseBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/><circle cx="12" cy="12" r="3.5"/></svg>
+          Află cauza probabilă
+        </button>
+      </div>
+
+      <!-- Indicator de progres pentru diagnosticul text -->
+      <div class="glow-card capture-loading hidden" id="searchLoading" role="status" aria-live="polite">
+        <div class="leaf-spinner" aria-hidden="true">🌱</div>
+        <p class="loading-title">Analizez…</p>
+        <p class="loading-step" id="searchLoadingStep">Mă gândesc la simptome</p>
+        <div class="progress-track"><div class="progress-fill" id="searchProgressFill"></div></div>
+      </div>
+
+      <div class="alert alert-error hidden" id="searchErrorBox" role="alert">
+        <strong>A apărut o problemă</strong>
+        <p id="searchErrorMessage"></p>
+      </div>
+    </section>
+
     <!-- ===================== Ecranul cu rezultate ===================== -->
     <section id="resultView" class="view hidden">
       <div class="result-toolbar no-print">
@@ -1003,7 +1325,7 @@ html[data-theme="dark"] .chat-send { color: #0d1a12; }
 (function(){
 "use strict";
 
-// ===== config =====
+// ===== js/config.js =====
 /**
  * config.js — configurarea aplicației PlantDoc.
  *
@@ -1044,6 +1366,22 @@ Sarcina ta:
 5. Dacă planta este sănătoasă, spune asta clar și oferă doar recomandări de întreținere.
 
 Stil: limbaj simplu, pe înțelesul oricui, fără jargon. Explică raționamentul pe scurt în descrierea fiecărei probleme (ce indicii vizuale te-au condus la concluzie). Recomandările de îngrijire generală trebuie adaptate speciei identificate, dacă e cunoscută. Scrie totul în limba română.`;
+
+/**
+ * Promptul de sistem pentru diagnosticul pe bază de text (fără poză).
+ * Utilizatorul alege specia și descrie simptomele; modelul deduce cauza
+ * probabilă. Folosește aceeași schemă structurată ca analiza din imagine.
+ */
+const TEXT_SYSTEM_PROMPT = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza descrierii oferite de utilizator (specia plantei + simptomele observate + o descriere liberă), FĂRĂ fotografie.
+
+Sarcina ta:
+1. Setează "is_plant" pe true (utilizatorul a indicat deja o plantă).
+2. Completează "plant" cu specia indicată de utilizator: numele popular și denumirea științifică; "confidence" reflectă cât de sigură e potrivirea denumirii (dacă utilizatorul a scris ceva neclar, pune o valoare mai mică).
+3. Pe baza simptomelor și a descrierii, identifică cele mai PROBABILE probleme. Pentru fiecare: cauzele probabile (ordonate de la cea mai probabilă), nivelul de încredere (0-100), pași concreți de rezolvare și timpul estimat de recuperare.
+4. Ține cont de specificul speciei (nevoi de apă, lumină, sol) când explici cauzele.
+5. Dacă simptomele descrise nu indică o problemă clară, spune asta și oferă recomandări de întreținere.
+
+Important: nu ai imagine, deci bazează-te DOAR pe ce a scris utilizatorul; nu inventa simptome pe care nu le-a menționat. Explică pe scurt raționamentul în descrierea fiecărei probleme. Scrie totul în limba română, simplu și clar.`;
 
 /**
  * Promptul de sistem pentru chatul de continuare (după diagnostic).
@@ -1138,7 +1476,7 @@ const RESPONSE_SCHEMA = {
   additionalProperties: false,
 };
 
-// ===== storage =====
+// ===== js/storage.js =====
 /**
  * storage.js — persistența locală a aplicației.
  *
@@ -1235,7 +1573,7 @@ function clearHistory() {
   localStorage.removeItem(KEYS.history);
 }
 
-// ===== image =====
+// ===== js/image.js =====
 /**
  * image.js — procesarea imaginilor în browser.
  *
@@ -1320,7 +1658,7 @@ function drawScaled(image, maxSize, quality) {
   return canvas.toDataURL("image/jpeg", quality);
 }
 
-// ===== api =====
+// ===== js/api.js =====
 /**
  * api.js — comunicarea cu API-ul Anthropic (Claude).
  *
@@ -1414,6 +1752,78 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
     throw new AnalysisError("Nu am primit un răspuns valid de la AI. Încearcă din nou.");
   }
 
+  try {
+    return JSON.parse(textBlock.text);
+  } catch {
+    throw new AnalysisError("Răspunsul AI nu a putut fi interpretat. Încearcă din nou.");
+  }
+}
+
+/**
+ * Diagnostichează planta pe bază de text (fără imagine): specia aleasă,
+ * o descriere liberă și simptomele bifate. Întoarce același diagnostic
+ * structurat ca `analyzePlant`.
+ *
+ * @param {{plantName: string, latin?: string, freeText?: string, symptoms?: string[]}} input
+ * @param {string} apiKey
+ * @returns {Promise<object>} diagnosticul conform RESPONSE_SCHEMA
+ */
+async function analyzePlantByText(input, apiKey) {
+  // Construim un mesaj clar pentru model din datele introduse de utilizator.
+  const lines = [`Planta: ${input.plantName}${input.latin ? ` (${input.latin})` : ""}`];
+  if (input.symptoms?.length) {
+    lines.push(`Simptome observate: ${input.symptoms.join(", ")}`);
+  }
+  if (input.freeText?.trim()) {
+    lines.push(`Descrierea utilizatorului: ${input.freeText.trim()}`);
+  }
+  lines.push("Oferă cauza cea mai probabilă și cum se rezolvă.");
+  const userText = lines.join("\n");
+
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": API_VERSION,
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: MAX_TOKENS,
+        system: TEXT_SYSTEM_PROMPT,
+        thinking: { type: "adaptive" },
+        output_config: {
+          format: { type: "json_schema", schema: RESPONSE_SCHEMA },
+        },
+        messages: [{ role: "user", content: userText }],
+      }),
+    });
+  } catch {
+    throw new AnalysisError(
+      "Nu m-am putut conecta la serverul de analiză. Verifică conexiunea la internet și încearcă din nou."
+    );
+  }
+
+  if (!response.ok) {
+    throw new AnalysisError(await friendlyHttpError(response));
+  }
+
+  const data = await response.json();
+
+  if (data.stop_reason === "refusal") {
+    throw new AnalysisError("Analiza nu a putut fi finalizată. Încearcă să reformulezi descrierea.");
+  }
+  if (data.stop_reason === "max_tokens") {
+    throw new AnalysisError("Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou.");
+  }
+
+  const textBlock = data.content.find((block) => block.type === "text");
+  if (!textBlock) {
+    throw new AnalysisError("Nu am primit un răspuns valid de la AI. Încearcă din nou.");
+  }
   try {
     return JSON.parse(textBlock.text);
   } catch {
@@ -1519,7 +1929,7 @@ async function friendlyHttpError(response) {
   }
 }
 
-// ===== ui =====
+// ===== js/ui.js =====
 /**
  * ui.js — generarea interfeței pentru rezultate și istoric.
  *
@@ -1753,12 +2163,26 @@ function showChatTyping(container) {
  * @returns {Array<{role: string, content: any}>}
  */
 function buildChatContext(entry) {
-  // Extragem tipul MIME și datele base64 din data-URL-ul miniaturii.
+  const diagnosis = buildShareText(entry.result);
+
+  // Diagnostic pe bază de text (fără poză): context pur text, fără bloc image.
+  if (entry.imageless) {
+    const plant = entry.result.plant?.detected
+      ? `${entry.result.plant.common_name} (${entry.result.plant.scientific_name})`
+      : "planta descrisă";
+    return [
+      {
+        role: "user",
+        content: `Am cerut un diagnostic pentru ${plant}, pe baza descrierii mele (fără fotografie). Voi pune întrebări sau voi comenta diagnosticul de mai jos.`,
+      },
+      { role: "assistant", content: diagnosis },
+    ];
+  }
+
+  // Diagnostic din fotografie: includem imaginea ca referință.
   const match = /^data:(.*?);base64,(.*)$/.exec(entry.thumbnail);
   const mediaType = match ? match[1] : "image/jpeg";
   const base64 = match ? match[2] : "";
-
-  const diagnosis = buildShareText(entry.result);
 
   return [
     {
@@ -1773,6 +2197,26 @@ function buildChatContext(entry) {
     },
     { role: "assistant", content: diagnosis },
   ];
+}
+
+/**
+ * Miniatură-placeholder (SVG, data-URL) pentru diagnosticele fără fotografie —
+ * o frunză stilizată, în ton cu designul.
+ * @returns {string} data-URL
+ */
+function plantPlaceholderThumbnail() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f7d4f"/><stop offset="1" stop-color="#3a7ca5"/>
+    </linearGradient></defs>
+    <rect width="320" height="320" fill="url(#g)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.92">
+      <path d="M160 250 V120"/>
+      <path d="M160 150 C120 140 95 110 95 80 C135 82 158 110 160 150 Z" fill="#ffffff" stroke="none" opacity="0.95"/>
+      <path d="M160 185 C200 175 225 145 225 115 C185 117 162 145 160 185 Z" fill="#ffffff" stroke="none" opacity="0.95"/>
+    </g>
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
 /* ---------- Afișarea istoricului ---------- */
@@ -1842,10 +2286,159 @@ function buildShareText(result) {
   return lines.join("\n").trim();
 }
 
+// ===== js/plants.js =====
+/**
+ * plants.js — listă curată de plante comune pentru căutarea rapidă.
+ *
+ * „Toate plantele" nu poate fi listat literal, așa că acoperim cazurile uzuale
+ * (apartament, grădină, ierburi, legume, flori). Câmpul de căutare acceptă și
+ * text liber: dacă planta nu e în listă, se folosește ce a scris utilizatorul.
+ *
+ * Fiecare intrare: { name: numele popular (română), latin: denumirea științifică }.
+ */
+const PLANTS = [
+  // Plante de apartament populare
+  { name: "Ficus lira", latin: "Ficus lyrata" },
+  { name: "Ficus Benjamin", latin: "Ficus benjamina" },
+  { name: "Ficus cauciucat", latin: "Ficus elastica" },
+  { name: "Monstera", latin: "Monstera deliciosa" },
+  { name: "Pothos (Iederă de camera)", latin: "Epipremnum aureum" },
+  { name: "Filodendron", latin: "Philodendron hederaceum" },
+  { name: "Sansevieria (Limba soacrei)", latin: "Dracaena trifasciata" },
+  { name: "Dracena", latin: "Dracaena marginata" },
+  { name: "Zamioculcas (Planta ZZ)", latin: "Zamioculcas zamiifolia" },
+  { name: "Spatifil (Crinul păcii)", latin: "Spathiphyllum wallisii" },
+  { name: "Orhidee Phalaenopsis", latin: "Phalaenopsis" },
+  { name: "Aloe vera", latin: "Aloe vera" },
+  { name: "Cactus", latin: "Cactaceae" },
+  { name: "Suculentă Echeveria", latin: "Echeveria" },
+  { name: "Jad (Arborele de bani)", latin: "Crassula ovata" },
+  { name: "Begonie", latin: "Begonia" },
+  { name: "Mușcată", latin: "Pelargonium" },
+  { name: "Violetă africană", latin: "Saintpaulia" },
+  { name: "Ciclamen", latin: "Cyclamen persicum" },
+  { name: "Kalanchoe", latin: "Kalanchoe blossfeldiana" },
+  { name: "Anthurium (Floarea flamingo)", latin: "Anthurium andraeanum" },
+  { name: "Calathea", latin: "Calathea" },
+  { name: "Maranta (Planta rugăciunii)", latin: "Maranta leuconeura" },
+  { name: "Aglaonema", latin: "Aglaonema" },
+  { name: "Dieffenbachia", latin: "Dieffenbachia" },
+  { name: "Croton", latin: "Codiaeum variegatum" },
+  { name: "Yucca", latin: "Yucca elephantipes" },
+  { name: "Palmier de camera", latin: "Chamaedorea elegans" },
+  { name: "Palmier Areca", latin: "Dypsis lutescens" },
+  { name: "Ferigă de Boston", latin: "Nephrolepis exaltata" },
+  { name: "Feriga cuib de pasăre", latin: "Asplenium nidus" },
+  { name: "Iederă", latin: "Hedera helix" },
+  { name: "Planta păianjen", latin: "Chlorophytum comosum" },
+  { name: "Peperomia", latin: "Peperomia" },
+  { name: "Pilea (Planta banilor chinezească)", latin: "Pilea peperomioides" },
+  { name: "Hoya (Floarea de ceară)", latin: "Hoya carnosa" },
+  { name: "Fittonia", latin: "Fittonia albivenis" },
+  { name: "Schefflera (Umbreluță)", latin: "Schefflera arboricola" },
+  { name: "Trandafir de camera", latin: "Rosa chinensis" },
+  { name: "Azalee", latin: "Rhododendron simsii" },
+  { name: "Gardenia", latin: "Gardenia jasminoides" },
+  { name: "Hibiscus", latin: "Hibiscus rosa-sinensis" },
+  { name: "Poinsettia (Steaua Crăciunului)", latin: "Euphorbia pulcherrima" },
+  { name: "Crizantemă", latin: "Chrysanthemum" },
+  { name: "Bonsai", latin: "Bonsai" },
+  { name: "Bambus norocos", latin: "Dracaena sanderiana" },
+  { name: "Tradescantia", latin: "Tradescantia zebrina" },
+  { name: "Coleus", latin: "Coleus scutellarioides" },
+
+  // Ierburi aromatice
+  { name: "Busuioc", latin: "Ocimum basilicum" },
+  { name: "Mentă", latin: "Mentha" },
+  { name: "Pătrunjel", latin: "Petroselinum crispum" },
+  { name: "Cimbru", latin: "Thymus vulgaris" },
+  { name: "Rozmarin", latin: "Salvia rosmarinus" },
+  { name: "Oregano", latin: "Origanum vulgare" },
+  { name: "Salvie", latin: "Salvia officinalis" },
+  { name: "Mărar", latin: "Anethum graveolens" },
+  { name: "Coriandru", latin: "Coriandrum sativum" },
+  { name: "Leuștean", latin: "Levisticum officinale" },
+  { name: "Lavandă", latin: "Lavandula" },
+  { name: "Ceapă verde", latin: "Allium fistulosum" },
+
+  // Legume
+  { name: "Roșie", latin: "Solanum lycopersicum" },
+  { name: "Ardei", latin: "Capsicum annuum" },
+  { name: "Castravete", latin: "Cucumis sativus" },
+  { name: "Vânătă", latin: "Solanum melongena" },
+  { name: "Dovlecel", latin: "Cucurbita pepo" },
+  { name: "Salată", latin: "Lactuca sativa" },
+  { name: "Spanac", latin: "Spinacia oleracea" },
+  { name: "Morcov", latin: "Daucus carota" },
+  { name: "Cartof", latin: "Solanum tuberosum" },
+  { name: "Ceapă", latin: "Allium cepa" },
+  { name: "Usturoi", latin: "Allium sativum" },
+  { name: "Varză", latin: "Brassica oleracea" },
+  { name: "Fasole", latin: "Phaseolus vulgaris" },
+  { name: "Mazăre", latin: "Pisum sativum" },
+  { name: "Porumb", latin: "Zea mays" },
+  { name: "Dovleac", latin: "Cucurbita" },
+  { name: "Ridiche", latin: "Raphanus sativus" },
+  { name: "Sfeclă", latin: "Beta vulgaris" },
+
+  // Fructe / pomi / arbuști
+  { name: "Căpșun", latin: "Fragaria × ananassa" },
+  { name: "Zmeur", latin: "Rubus idaeus" },
+  { name: "Afin", latin: "Vaccinium" },
+  { name: "Viță de vie", latin: "Vitis vinifera" },
+  { name: "Lămâi", latin: "Citrus limon" },
+  { name: "Portocal", latin: "Citrus sinensis" },
+  { name: "Măr", latin: "Malus domestica" },
+  { name: "Păr", latin: "Pyrus communis" },
+  { name: "Prun", latin: "Prunus domestica" },
+  { name: "Cireș", latin: "Prunus avium" },
+  { name: "Piersic", latin: "Prunus persica" },
+  { name: "Cais", latin: "Prunus armeniaca" },
+  { name: "Nuc", latin: "Juglans regia" },
+  { name: "Smochin", latin: "Ficus carica" },
+  { name: "Avocado", latin: "Persea americana" },
+
+  // Flori de grădină
+  { name: "Trandafir", latin: "Rosa" },
+  { name: "Lalea", latin: "Tulipa" },
+  { name: "Narcisă", latin: "Narcissus" },
+  { name: "Bujor", latin: "Paeonia" },
+  { name: "Crin", latin: "Lilium" },
+  { name: "Petunie", latin: "Petunia" },
+  { name: "Panseluță", latin: "Viola tricolor" },
+  { name: "Gherghină (Dalie)", latin: "Dahlia" },
+  { name: "Floarea-soarelui", latin: "Helianthus annuus" },
+  { name: "Crăiță", latin: "Tagetes" },
+  { name: "Zorele", latin: "Ipomoea" },
+  { name: "Hortensie", latin: "Hydrangea macrophylla" },
+  { name: "Liliac", latin: "Syringa vulgaris" },
+  { name: "Iasomie", latin: "Jasminum" },
+  { name: "Gladiolă", latin: "Gladiolus" },
+  { name: "Zambilă", latin: "Hyacinthus orientalis" },
+  { name: "Gura leului", latin: "Antirrhinum majus" },
+  { name: "Nemțișor", latin: "Delphinium" },
+  { name: "Mac", latin: "Papaver" },
+  { name: "Margaretă", latin: "Leucanthemum vulgare" },
+  { name: "Garoafă", latin: "Dianthus caryophyllus" },
+  { name: "Begonie de grădină", latin: "Begonia semperflorens" },
+  { name: "Surfinie", latin: "Petunia × atkinsiana" },
+
+  // Gazon / arbori / diverse
+  { name: "Gazon (Iarbă)", latin: "Poaceae" },
+  { name: "Tuia", latin: "Thuja occidentalis" },
+  { name: "Molid", latin: "Picea abies" },
+  { name: "Pin", latin: "Pinus" },
+  { name: "Mesteacăn", latin: "Betula pendula" },
+  { name: "Stejar", latin: "Quercus" },
+  { name: "Arțar", latin: "Acer" },
+  { name: "Salcie", latin: "Salix" },
+  { name: "Măslin", latin: "Olea europaea" },
+];
+
 // ===== shim namespace storage =====
 const storage = { getApiKey, setApiKey, getTheme, setTheme, getHistory, addToHistory, getHistoryEntry, removeHistoryEntry, clearHistory };
 
-// ===== app =====
+// ===== js/app.js =====
 /**
  * app.js — punctul de intrare al aplicației PlantDoc.
  *
@@ -1856,12 +2449,23 @@ const storage = { getApiKey, setApiKey, getTheme, setTheme, getHistory, addToHis
 
 
 
+
+/** Simptomele/factorii oferiți ca opțiuni la căutarea rapidă. */
+const SYMPTOMS = [
+  "Frunze galbene", "Frunze maronii", "Frunze uscate", "Frunze ofilite",
+  "Pete negre", "Pete albe", "Mucegai", "Putrezirea rădăcinilor",
+  "Dăunători", "Lipsă de apă", "Exces de apă", "Lipsă de lumină",
+  "Prea multă lumină", "Deficiențe de nutrienți", "Boli fungice",
+  "Boli bacteriene", "Boli virale", "Arsuri solare", "Cădere frunze", "Creștere oprită",
+];
+
 /* ---------- Referințe DOM ---------- */
 
 const $ = (id) => document.getElementById(id);
 
 const views = {
   capture: $("captureView"),
+  search: $("searchView"),
   result: $("resultView"),
   history: $("historyView"),
 };
@@ -1888,6 +2492,20 @@ const dom = {
   backBtn: $("backBtn"),
   shareBtn: $("shareBtn"),
   pdfBtn: $("pdfBtn"),
+  // căutare rapidă (diagnostic text)
+  searchBtn: $("searchBtn"),
+  searchBackBtn: $("searchBackBtn"),
+  plantSearchInput: $("plantSearchInput"),
+  plantSuggestions: $("plantSuggestions"),
+  searchStep2: $("searchStep2"),
+  freeTextInput: $("freeTextInput"),
+  symptomGrid: $("symptomGrid"),
+  diagnoseBtn: $("diagnoseBtn"),
+  searchLoading: $("searchLoading"),
+  searchLoadingStep: $("searchLoadingStep"),
+  searchProgressFill: $("searchProgressFill"),
+  searchErrorBox: $("searchErrorBox"),
+  searchErrorMessage: $("searchErrorMessage"),
   // istoric
   historyBtn: $("historyBtn"),
   historyBackBtn: $("historyBackBtn"),
@@ -1913,6 +2531,12 @@ let currentEntry = null;
 
 /** Istoricul conversației de chat pentru rezultatul curent (în memorie). */
 let chatConversation = [];
+
+/** Planta aleasă la căutarea rapidă: { name, latin } sau null. */
+let chosenPlant = null;
+
+/** Simptomele bifate la căutarea rapidă. */
+const selectedSymptoms = new Set();
 
 /** Timer-ul care animă pașii indicatorului de progres. */
 let progressTimer = null;
@@ -2003,24 +2627,24 @@ const LOADING_STEPS = [
   "Formulez recomandările…",
 ];
 
-function startProgress() {
+function startProgress(stepEl = dom.loadingStep, fillEl = dom.progressFill) {
   let step = 0;
-  dom.loadingStep.textContent = LOADING_STEPS[0];
-  dom.progressFill.style.width = "8%";
+  stepEl.textContent = LOADING_STEPS[0];
+  fillEl.style.width = "8%";
 
   progressTimer = setInterval(() => {
     step = Math.min(step + 1, LOADING_STEPS.length - 1);
-    dom.loadingStep.textContent = LOADING_STEPS[step];
+    stepEl.textContent = LOADING_STEPS[step];
     // Progresul crește treptat dar nu ajunge la 100% până la răspuns.
     const percent = 8 + (step / (LOADING_STEPS.length - 1)) * 80;
-    dom.progressFill.style.width = `${percent}%`;
+    fillEl.style.width = `${percent}%`;
   }, 2600);
 }
 
-function stopProgress() {
+function stopProgress(fillEl = dom.progressFill) {
   clearInterval(progressTimer);
   progressTimer = null;
-  dom.progressFill.style.width = "100%";
+  fillEl.style.width = "100%";
 }
 
 dom.analyzeBtn.addEventListener("click", async () => {
@@ -2155,6 +2779,150 @@ dom.brandLink.addEventListener("click", (event) => {
   event.preventDefault();
   showView("capture");
 });
+
+/* ---------- Căutare rapidă (diagnostic pe bază de text) ---------- */
+
+// Construim o singură dată chips-urile pentru simptome.
+for (const symptom of SYMPTOMS) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "symptom-chip";
+  chip.textContent = symptom;
+  chip.addEventListener("click", () => {
+    chip.classList.toggle("selected");
+    if (chip.classList.contains("selected")) selectedSymptoms.add(symptom);
+    else selectedSymptoms.delete(symptom);
+  });
+  dom.symptomGrid.appendChild(chip);
+}
+
+function openSearch() {
+  // Reset complet al formularului.
+  chosenPlant = null;
+  selectedSymptoms.clear();
+  dom.plantSearchInput.value = "";
+  dom.freeTextInput.value = "";
+  dom.plantSuggestions.classList.add("hidden");
+  dom.searchStep2.classList.add("hidden");
+  dom.searchLoading.classList.add("hidden");
+  dom.searchErrorBox.classList.add("hidden");
+  for (const chip of dom.symptomGrid.children) chip.classList.remove("selected");
+  showView("search");
+  dom.plantSearchInput.focus();
+}
+
+dom.searchBtn.addEventListener("click", openSearch);
+dom.searchBackBtn.addEventListener("click", () => showView("capture"));
+
+// Autocomplete: filtrează lista de plante după textul introdus.
+dom.plantSearchInput.addEventListener("input", () => {
+  const query = dom.plantSearchInput.value.trim().toLowerCase();
+  chosenPlant = null;
+  if (query.length < 1) {
+    dom.plantSuggestions.classList.add("hidden");
+    return;
+  }
+  const matches = PLANTS.filter(
+    (p) => p.name.toLowerCase().includes(query) || p.latin.toLowerCase().includes(query)
+  ).slice(0, 8);
+
+  dom.plantSuggestions.replaceChildren();
+  for (const plant of matches) {
+    const li = document.createElement("li");
+    li.className = "autocomplete-item";
+    const name = document.createElement("span");
+    name.className = "ac-name";
+    name.textContent = plant.name;
+    const latin = document.createElement("span");
+    latin.className = "ac-latin";
+    latin.textContent = plant.latin;
+    li.append(name, latin);
+    li.addEventListener("click", () => selectPlant(plant));
+    dom.plantSuggestions.appendChild(li);
+  }
+  dom.plantSuggestions.classList.toggle("hidden", matches.length === 0);
+});
+
+// Enter în câmpul de plantă: alege prima sugestie sau folosește textul liber.
+dom.plantSearchInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const first = dom.plantSuggestions.querySelector(".autocomplete-item");
+  if (first && !dom.plantSuggestions.classList.contains("hidden")) {
+    first.click();
+  } else if (dom.plantSearchInput.value.trim()) {
+    // Plantă scrisă manual, care nu e în listă.
+    selectPlant({ name: dom.plantSearchInput.value.trim(), latin: "" });
+  }
+});
+
+function selectPlant(plant) {
+  chosenPlant = plant;
+  dom.plantSearchInput.value = plant.name;
+  dom.plantSuggestions.classList.add("hidden");
+  dom.searchStep2.classList.remove("hidden");
+  dom.searchStep2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// Diagnostic text.
+dom.diagnoseBtn.addEventListener("click", async () => {
+  // Dacă nu s-a ales din listă dar există text, îl luăm ca plantă manuală.
+  if (!chosenPlant && dom.plantSearchInput.value.trim()) {
+    chosenPlant = { name: dom.plantSearchInput.value.trim(), latin: "" };
+  }
+  if (!chosenPlant) {
+    showSearchError("Alege întâi o plantă din listă sau scrie numele ei.");
+    return;
+  }
+
+  const apiKey = storage.getApiKey();
+  if (!apiKey) {
+    showSearchError("Pentru analiză este nevoie de o cheie API Anthropic. Introdu-o în Setări.");
+    openSettings();
+    return;
+  }
+
+  dom.searchErrorBox.classList.add("hidden");
+  dom.searchStep2.classList.add("hidden");
+  dom.searchLoading.classList.remove("hidden");
+  startProgress(dom.searchLoadingStep, dom.searchProgressFill);
+
+  try {
+    const result = await analyzePlantByText(
+      {
+        plantName: chosenPlant.name,
+        latin: chosenPlant.latin,
+        freeText: dom.freeTextInput.value,
+        symptoms: [...selectedSymptoms],
+      },
+      apiKey
+    );
+
+    const entry = {
+      id: crypto.randomUUID(),
+      date: Date.now(),
+      imageless: true,
+      thumbnail: plantPlaceholderThumbnail(),
+      result,
+    };
+    storage.addToHistory(entry);
+    stopProgress(dom.searchProgressFill);
+    openResult(entry);
+  } catch (error) {
+    stopProgress(dom.searchProgressFill);
+    dom.searchStep2.classList.remove("hidden");
+    showSearchError(
+      error instanceof AnalysisError ? error.message : "A apărut o eroare neașteptată. Încearcă din nou."
+    );
+  } finally {
+    dom.searchLoading.classList.add("hidden");
+  }
+});
+
+function showSearchError(message) {
+  dom.searchErrorMessage.textContent = message;
+  dom.searchErrorBox.classList.remove("hidden");
+}
 
 // „Descarcă PDF" folosește dialogul de tipărire al browserului:
 // stilurile @media print izolează doar raportul de diagnostic.
