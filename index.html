@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
 /* ============================================================
    PlantDoc — foaie de stil principală
@@ -203,13 +203,28 @@ a { color: var(--blue); }
 }
 html[data-theme="dark"] .brand-icon { color: #ffffff; }
 
+/* Marca: font bold și modern (Space Grotesk), cu „DOC" evidențiat */
 .brand-name {
-  font-family: var(--font-display);
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
 }
-.brand-name em { color: var(--green); font-style: italic; }
+/* „Doc" → „DOC": majuscule, gradient verde→cyan, aspect scos în evidență */
+.brand-name em {
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-left: 0.12em;
+  color: var(--green); /* fallback dacă gradientul pe text nu e suportat */
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: grad-flow 6s ease infinite;
+}
 
 .header-actions { display: flex; gap: 0.4rem; }
 
