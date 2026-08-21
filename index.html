@@ -304,6 +304,7 @@ html[data-theme="dark"] .brand-icon { color: #ffffff; }
 }
 .icon-btn:hover { color: var(--green); border-color: var(--green); transform: translateY(-1px); }
 .icon-btn svg { width: 20px; height: 20px; }
+.icon-btn.lang-btn { font: 700 0.72rem/1 var(--font-body); letter-spacing: 0.02em; }
 
 /* Iconițele soare/lună se schimbă în funcție de temă */
 html[data-theme="light"] .icon-sun { display: none; }
@@ -1265,17 +1266,18 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
         <span class="brand-name">Plant<em>Doc</em></span>
       </a>
       <nav class="header-actions">
-        <button class="icon-btn icon-btn-ai" id="searchBtn" title="Căutare rapidă" aria-label="Căutare rapidă a plantei">
+        <button class="icon-btn icon-btn-ai" id="searchBtn" title="Căutare rapidă" aria-label="Căutare rapidă a plantei" data-i18n-attr="title:header.search.title;aria-label:header.search.aria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/><path d="M11 8c-1.5 0-2.5 1-2.5 2.5C10 10.5 11 9.5 11 8Z"/><path d="M11 8c1.5 0 2.5 1 2.5 2.5C12 10.5 11 9.5 11 8Z"/></svg>
         </button>
-        <button class="icon-btn" id="historyBtn" title="Istoric analize" aria-label="Istoric analize">
+        <button class="icon-btn" id="historyBtn" title="Istoric analize" aria-label="Istoric analize" data-i18n-attr="title:header.history.title;aria-label:header.history.title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
         </button>
-        <button class="icon-btn" id="themeBtn" title="Comută tema" aria-label="Comută tema luminoasă/întunecată">
+        <button class="icon-btn" id="themeBtn" title="Comută tema" aria-label="Comută tema luminoasă/întunecată" data-i18n-attr="title:header.theme.title;aria-label:header.theme.aria">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="icon-btn" id="settingsBtn" title="Setări" aria-label="Setări">
+        <button class="icon-btn lang-btn" id="langBtn" type="button" title="Schimbă limba" aria-label="Schimbă limba" data-i18n-attr="title:header.lang.title;aria-label:header.lang.title">RO</button>
+        <button class="icon-btn" id="settingsBtn" title="Setări" aria-label="Setări" data-i18n-attr="title:header.settings.title;aria-label:header.settings.title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </nav>
@@ -1287,8 +1289,8 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
     <!-- ===================== Ecranul principal (captură) ===================== -->
     <section id="captureView" class="view">
       <div class="hero">
-        <h1>Planta ta are o problemă?<br><em>Află diagnosticul în câteva secunde.</em></h1>
-        <p class="hero-sub">Fotografiază planta sau încarcă o imagine din galerie. Inteligența artificială identifică problema, cauzele probabile și îți spune exact cum o rezolvi.</p>
+        <h1 data-i18n-html="capture.title">Planta ta are o problemă?<br><em>Află diagnosticul în câteva secunde.</em></h1>
+        <p class="hero-sub" data-i18n="capture.subtitle">Fotografiază planta sau încarcă o imagine din galerie. Inteligența artificială identifică problema, cauzele probabile și îți spune exact cum o rezolvi.</p>
       </div>
 
       <!-- Zona de captură / încărcare -->
@@ -1358,15 +1360,15 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
               <ellipse cx="100" cy="147.5" rx="36" ry="5" fill="#3a2417" opacity="0.35"/>
             </svg>
           </div>
-          <p class="capture-hint">Trage o imagine aici sau folosește butoanele de mai jos</p>
+          <p class="capture-hint" data-i18n="capture.hint">Trage o imagine aici sau folosește butoanele de mai jos</p>
           <div class="capture-buttons">
             <button class="btn btn-primary" id="cameraBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              Fotografiază planta
+              <span data-i18n="capture.cameraBtn">Fotografiază planta</span>
             </button>
             <button class="btn btn-secondary" id="galleryBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              Încarcă imagine
+              <span data-i18n="capture.galleryBtn">Încarcă imagine</span>
             </button>
           </div>
           <!-- Input pentru cameră (pe mobil deschide camera din spate) -->
@@ -1377,28 +1379,28 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
 
         <!-- Starea cu imagine: previzualizare înainte de analiză -->
         <div class="capture-preview hidden" id="capturePreview">
-          <img id="previewImage" alt="Previzualizarea imaginii cu planta">
+          <img id="previewImage" alt="Previzualizarea imaginii cu planta" data-i18n-attr="alt:capture.previewAlt">
           <div class="preview-actions">
             <button class="btn btn-primary btn-lg" id="analyzeBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              Analizează planta
+              <span data-i18n="capture.analyzeBtn">Analizează planta</span>
             </button>
-            <button class="btn btn-ghost" id="changeImageBtn">Schimbă imaginea</button>
+            <button class="btn btn-ghost" id="changeImageBtn" data-i18n="capture.changeImageBtn">Schimbă imaginea</button>
           </div>
         </div>
 
         <!-- Starea de analiză: indicator de progres -->
         <div class="capture-loading hidden" id="captureLoading" role="status" aria-live="polite">
           <div class="leaf-spinner" aria-hidden="true">🌱</div>
-          <p class="loading-title">Analizez planta…</p>
-          <p class="loading-step" id="loadingStep">Pregătesc imaginea</p>
+          <p class="loading-title" data-i18n="capture.loadingTitle">Analizez planta…</p>
+          <p class="loading-step" id="loadingStep" data-i18n="loading.step1">Pregătesc imaginea</p>
           <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         </div>
       </div>
 
       <!-- Mesaj de eroare -->
       <div class="alert alert-error hidden" id="errorBox" role="alert">
-        <strong>A apărut o problemă</strong>
+        <strong data-i18n="error.title">A apărut o problemă</strong>
         <p id="errorMessage"></p>
       </div>
 
@@ -1406,55 +1408,55 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
            Fiecare rând conține setul de etichete DUBLAT (aria-hidden pe copie),
            ca animația CSS să se reia perfect continuu, fără salt. -->
       <div class="features">
-        <h2>Ce poate identifica PlantDoc</h2>
+        <h2 data-i18n="features.title">Ce poate identifica PlantDoc</h2>
 
         <div class="marquee">
           <ul class="feature-tags">
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-galbena"/></svg>Frunze galbene</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-maronie"/></svg>Frunze maronii</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-uscata"/></svg>Frunze uscate</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-ofilita"/></svg>Frunze ofilite</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-negre"/></svg>Pete negre</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-albe"/></svg>Pete albe</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-mucegai"/></svg>Mucegai</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-radacini"/></svg>Putrezirea rădăcinilor</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-daunatori"/></svg>Dăunători</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-apa"/></svg>Lipsă de apă</li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-galbena"/></svg><span data-i18n="tag.yellowLeaves">Frunze galbene</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-maronie"/></svg><span data-i18n="tag.brownLeaves">Frunze maronii</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-uscata"/></svg><span data-i18n="tag.dryLeaves">Frunze uscate</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-ofilita"/></svg><span data-i18n="tag.wiltedLeaves">Frunze ofilite</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-negre"/></svg><span data-i18n="tag.blackSpots">Pete negre</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-albe"/></svg><span data-i18n="tag.whiteSpots">Pete albe</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-mucegai"/></svg><span data-i18n="tag.mold">Mucegai</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-radacini"/></svg><span data-i18n="tag.rootRot">Putrezirea rădăcinilor</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-daunatori"/></svg><span data-i18n="tag.pests">Dăunători</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-apa"/></svg><span data-i18n="tag.underwatering">Lipsă de apă</span></li>
             <!-- copie pentru bucla continuă -->
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-galbena"/></svg>Frunze galbene</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-maronie"/></svg>Frunze maronii</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-uscata"/></svg>Frunze uscate</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-ofilita"/></svg>Frunze ofilite</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-negre"/></svg>Pete negre</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-albe"/></svg>Pete albe</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-mucegai"/></svg>Mucegai</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-radacini"/></svg>Putrezirea rădăcinilor</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-daunatori"/></svg>Dăunători</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-apa"/></svg>Lipsă de apă</li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-galbena"/></svg><span data-i18n="tag.yellowLeaves">Frunze galbene</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-maronie"/></svg><span data-i18n="tag.brownLeaves">Frunze maronii</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-uscata"/></svg><span data-i18n="tag.dryLeaves">Frunze uscate</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-frunza-ofilita"/></svg><span data-i18n="tag.wiltedLeaves">Frunze ofilite</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-negre"/></svg><span data-i18n="tag.blackSpots">Pete negre</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-pete-albe"/></svg><span data-i18n="tag.whiteSpots">Pete albe</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-mucegai"/></svg><span data-i18n="tag.mold">Mucegai</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-radacini"/></svg><span data-i18n="tag.rootRot">Putrezirea rădăcinilor</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-daunatori"/></svg><span data-i18n="tag.pests">Dăunători</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-apa"/></svg><span data-i18n="tag.underwatering">Lipsă de apă</span></li>
           </ul>
         </div>
 
         <div class="marquee reverse">
           <ul class="feature-tags">
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-exces-apa"/></svg>Exces de apă</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-lumina"/></svg>Lipsă de lumină</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-prea-multa-lumina"/></svg>Prea multă lumină</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-nutrienti"/></svg>Deficiențe de nutrienți</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-fungice"/></svg>Boli fungice</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-bacteriene"/></svg>Boli bacteriene</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-virale"/></svg>Boli virale</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-arsuri-solare"/></svg>Arsuri solare</li>
-            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-identificare-specie"/></svg>Identificarea speciei</li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-exces-apa"/></svg><span data-i18n="tag.overwatering">Exces de apă</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-lumina"/></svg><span data-i18n="tag.lowLight">Lipsă de lumină</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-prea-multa-lumina"/></svg><span data-i18n="tag.tooMuchLight">Prea multă lumină</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-nutrienti"/></svg><span data-i18n="tag.nutrientDeficiency">Deficiențe de nutrienți</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-fungice"/></svg><span data-i18n="tag.fungal">Boli fungice</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-bacteriene"/></svg><span data-i18n="tag.bacterial">Boli bacteriene</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-virale"/></svg><span data-i18n="tag.viral">Boli virale</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-arsuri-solare"/></svg><span data-i18n="tag.sunburn">Arsuri solare</span></li>
+            <li><svg class="tag-icon" aria-hidden="true"><use href="#ico-identificare-specie"/></svg><span data-i18n="tag.speciesId">Identificarea speciei</span></li>
             <!-- copie pentru bucla continuă -->
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-exces-apa"/></svg>Exces de apă</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-lumina"/></svg>Lipsă de lumină</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-prea-multa-lumina"/></svg>Prea multă lumină</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-nutrienti"/></svg>Deficiențe de nutrienți</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-fungice"/></svg>Boli fungice</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-bacteriene"/></svg>Boli bacteriene</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-virale"/></svg>Boli virale</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-arsuri-solare"/></svg>Arsuri solare</li>
-            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-identificare-specie"/></svg>Identificarea speciei</li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-exces-apa"/></svg><span data-i18n="tag.overwatering">Exces de apă</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-lipsa-lumina"/></svg><span data-i18n="tag.lowLight">Lipsă de lumină</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-prea-multa-lumina"/></svg><span data-i18n="tag.tooMuchLight">Prea multă lumină</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-nutrienti"/></svg><span data-i18n="tag.nutrientDeficiency">Deficiențe de nutrienți</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-fungice"/></svg><span data-i18n="tag.fungal">Boli fungice</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-bacteriene"/></svg><span data-i18n="tag.bacterial">Boli bacteriene</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-boli-virale"/></svg><span data-i18n="tag.viral">Boli virale</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-arsuri-solare"/></svg><span data-i18n="tag.sunburn">Arsuri solare</span></li>
+            <li aria-hidden="true"><svg class="tag-icon" aria-hidden="true"><use href="#ico-identificare-specie"/></svg><span data-i18n="tag.speciesId">Identificarea speciei</span></li>
           </ul>
         </div>
       </div>
@@ -1465,24 +1467,24 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
       <div class="result-toolbar no-print">
         <button class="btn btn-ghost" id="searchBackBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Înapoi
+          <span data-i18n="common.back">Înapoi</span>
         </button>
       </div>
 
       <div class="hero">
-        <h1 class="grad-text">Caută planta ta<br><em>și află ce o supără.</em></h1>
-        <p class="hero-sub">Fără poză — alege planta, spune-ne ce observi, iar AI-ul îți dă cauza cea mai probabilă.</p>
+        <h1 class="grad-text" data-i18n-html="search.title">Caută planta ta<br><em>și află ce o supără.</em></h1>
+        <p class="hero-sub" data-i18n="search.subtitle">Fără poză — alege planta, spune-ne ce observi, iar AI-ul îți dă cauza cea mai probabilă.</p>
       </div>
 
       <!-- Pas 1: alegerea plantei cu autocomplete -->
       <div class="glow-card search-card">
         <label class="field-label" for="plantSearchInput">
-          <span class="step-badge">1</span> Ce plantă ai?
+          <span class="step-badge">1</span> <span data-i18n="search.step1Label">Ce plantă ai?</span>
         </label>
         <div class="autocomplete">
           <div class="search-input-wrap">
             <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg>
-            <input type="text" id="plantSearchInput" placeholder="Scrie: ficus, roșie, orhidee…" autocomplete="off" spellcheck="false">
+            <input type="text" id="plantSearchInput" placeholder="Scrie: ficus, roșie, orhidee…" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:search.inputPlaceholder">
           </div>
           <ul class="autocomplete-list hidden" id="plantSuggestions"></ul>
         </div>
@@ -1490,29 +1492,29 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
 
       <!-- Pas 2: ce observi (text liber + simptome, împreună; apare după alegerea plantei) -->
       <div class="glow-card search-card hidden" id="searchStep2">
-        <p class="field-label"><span class="step-badge">2</span> Spune-ne ce observi</p>
-        <p class="sub-label">Scrie tu ce se întâmplă <strong>sau</strong> bifează cel puțin un simptom mai jos.</p>
+        <p class="field-label"><span class="step-badge">2</span> <span data-i18n="search.step2Label">Spune-ne ce observi</span></p>
+        <p class="sub-label" data-i18n-html="search.step2Sub">Scrie tu ce se întâmplă <strong>sau</strong> bifează cel puțin un simptom mai jos.</p>
 
-        <textarea id="freeTextInput" class="free-text" rows="2" placeholder="Ex: de o săptămână frunzele de jos se îngălbenesc și cad, deși o ud des…"></textarea>
+        <textarea id="freeTextInput" class="free-text" rows="2" placeholder="Ex: de o săptămână frunzele de jos se îngălbenesc și cad, deși o ud des…" data-i18n-attr="placeholder:search.freeTextPlaceholder"></textarea>
 
         <div class="symptom-grid" id="symptomGrid"></div>
 
         <button class="btn btn-primary btn-lg btn-ai" id="diagnoseBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/><circle cx="12" cy="12" r="3.5"/></svg>
-          Află cauza probabilă
+          <span data-i18n="search.diagnoseBtn">Află cauza probabilă</span>
         </button>
       </div>
 
       <!-- Indicator de progres pentru diagnosticul text -->
       <div class="glow-card capture-loading hidden" id="searchLoading" role="status" aria-live="polite">
         <div class="leaf-spinner" aria-hidden="true">🌱</div>
-        <p class="loading-title">Analizez…</p>
-        <p class="loading-step" id="searchLoadingStep">Mă gândesc la simptome</p>
+        <p class="loading-title" data-i18n="search.loadingTitle">Analizez…</p>
+        <p class="loading-step" id="searchLoadingStep" data-i18n="loading.step1">Mă gândesc la simptome</p>
         <div class="progress-track"><div class="progress-fill" id="searchProgressFill"></div></div>
       </div>
 
       <div class="alert alert-error hidden" id="searchErrorBox" role="alert">
-        <strong>A apărut o problemă</strong>
+        <strong data-i18n="error.title">A apărut o problemă</strong>
         <p id="searchErrorMessage"></p>
       </div>
     </section>
@@ -1522,16 +1524,16 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
       <div class="result-toolbar no-print">
         <button class="btn btn-ghost" id="backBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Înapoi
+          <span data-i18n="common.back">Înapoi</span>
         </button>
         <div class="toolbar-spacer"></div>
         <button class="btn btn-secondary" id="shareBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-          Distribuie
+          <span data-i18n="result.shareBtn">Distribuie</span>
         </button>
         <button class="btn btn-secondary" id="pdfBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Descarcă PDF
+          <span data-i18n="result.pdfBtn">Descarcă PDF</span>
         </button>
       </div>
 
@@ -1544,17 +1546,17 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
       <div class="result-toolbar no-print">
         <button class="btn btn-ghost" id="historyBackBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Înapoi
+          <span data-i18n="common.back">Înapoi</span>
         </button>
         <div class="toolbar-spacer"></div>
-        <button class="btn btn-danger-ghost" id="clearHistoryBtn">Șterge istoricul</button>
+        <button class="btn btn-danger-ghost" id="clearHistoryBtn" data-i18n="history.clearBtn">Șterge istoricul</button>
       </div>
-      <h2 class="section-title">Istoricul analizelor</h2>
-      <p class="section-sub">Analizele sunt salvate local, doar pe dispozitivul tău.</p>
+      <h2 class="section-title" data-i18n="history.title">Istoricul analizelor</h2>
+      <p class="section-sub" data-i18n="history.subtitle">Analizele sunt salvate local, doar pe dispozitivul tău.</p>
       <div id="historyList" class="history-grid"></div>
       <div id="historyEmpty" class="empty-state hidden">
         <div class="empty-icon" aria-hidden="true">🍃</div>
-        <p>Nu ai încă nicio analiză salvată.<br>Fotografiază prima ta plantă!</p>
+        <p data-i18n-html="history.empty">Nu ai încă nicio analiză salvată.<br>Fotografiază prima ta plantă!</p>
       </div>
     </section>
   </main>
@@ -1562,33 +1564,486 @@ html[data-theme="dark"] .symptom-chip.selected { color: #0d1a12; }
   <!-- ===================== Dialog setări (cheie API) ===================== -->
   <dialog id="settingsDialog" class="dialog">
     <form method="dialog" class="dialog-body">
-      <h2>Setări</h2>
-      <p class="dialog-text">
+      <h2 data-i18n="header.settings.title">Setări</h2>
+      <p class="dialog-text" data-i18n-html="settings.text">
         PlantDoc folosește modelul <strong>Claude Opus 4.8</strong> (Anthropic) pentru analiza imaginilor.
         Introdu cheia ta API — este salvată doar în browserul tău și nu părăsește dispozitivul
         decât către serverul Anthropic. Poți obține o cheie de pe
         <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.
       </p>
       <label class="field">
-        <span>Cheia API Anthropic</span>
+        <span data-i18n="settings.apiKeyLabel">Cheia API Anthropic</span>
         <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
       </label>
       <div class="dialog-actions">
-        <button class="btn btn-ghost" value="cancel">Renunță</button>
-        <button class="btn btn-primary" id="saveSettingsBtn" value="save">Salvează</button>
+        <button class="btn btn-ghost" value="cancel" data-i18n="settings.cancel">Renunță</button>
+        <button class="btn btn-primary" id="saveSettingsBtn" value="save" data-i18n="settings.save">Salvează</button>
       </div>
     </form>
   </dialog>
 
   <footer class="app-footer no-print">
     <div class="container">
-      <p>PlantDoc · Diagnostic orientativ generat de AI — pentru cazuri grave consultă un specialist horticol.</p>
+      <p data-i18n="footer.note">PlantDoc · Diagnostic orientativ generat de AI — pentru cazuri grave consultă un specialist horticol.</p>
     </div>
   </footer>
 
   <script>
 (function(){
 "use strict";
+
+// ===== js/i18n.js =====
+/**
+ * i18n.js — traducerea interfeței (RO / EN / RU).
+ *
+ * Un singur dicționar plat, cheie -> text, câte unul pentru fiecare limbă.
+ * `t(key)` întoarce textul din limba curentă (sau varianta română, dacă
+ * lipsește o cheie). Limba aleasă se ține minte în localStorage.
+ */
+
+const LANGS = ["ro", "en", "ru"];
+
+function getLang() {
+  const saved = localStorage.getItem("plantdoc.lang");
+  return LANGS.includes(saved) ? saved : "ro";
+}
+
+function setLangPref(lang) {
+  localStorage.setItem("plantdoc.lang", lang);
+}
+
+let currentLang = getLang();
+
+/** Numele limbii (folosit în instrucțiunile trimise modelului AI). */
+const LANG_NAME = { ro: "română", en: "engleză", ru: "rusă" };
+
+/** Locale folosit la formatarea datelor. */
+const LOCALE = { ro: "ro-RO", en: "en-US", ru: "ru-RU" };
+
+const I18N = {
+  ro: {
+    "header.search.title": "Căutare rapidă",
+    "header.search.aria": "Căutare rapidă a plantei",
+    "header.history.title": "Istoric analize",
+    "header.theme.title": "Comută tema",
+    "header.theme.aria": "Comută tema luminoasă/întunecată",
+    "header.settings.title": "Setări",
+    "header.lang.title": "Schimbă limba",
+    "capture.title": 'Planta ta are o problemă?<br><em>Află diagnosticul în câteva secunde.</em>',
+    "capture.subtitle": "Fotografiază planta sau încarcă o imagine din galerie. Inteligența artificială identifică problema, cauzele probabile și îți spune exact cum o rezolvi.",
+    "capture.hint": "Trage o imagine aici sau folosește butoanele de mai jos",
+    "capture.cameraBtn": "Fotografiază planta",
+    "capture.galleryBtn": "Încarcă imagine",
+    "capture.analyzeBtn": "Analizează planta",
+    "capture.changeImageBtn": "Schimbă imaginea",
+    "capture.previewAlt": "Previzualizarea imaginii cu planta",
+    "capture.loadingTitle": "Analizez planta…",
+    "error.title": "A apărut o problemă",
+    "features.title": "Ce poate identifica PlantDoc",
+    "tag.yellowLeaves": "Frunze galbene",
+    "tag.brownLeaves": "Frunze maronii",
+    "tag.dryLeaves": "Frunze uscate",
+    "tag.wiltedLeaves": "Frunze ofilite",
+    "tag.blackSpots": "Pete negre",
+    "tag.whiteSpots": "Pete albe",
+    "tag.mold": "Mucegai",
+    "tag.rootRot": "Putrezirea rădăcinilor",
+    "tag.pests": "Dăunători",
+    "tag.underwatering": "Lipsă de apă",
+    "tag.overwatering": "Exces de apă",
+    "tag.lowLight": "Lipsă de lumină",
+    "tag.tooMuchLight": "Prea multă lumină",
+    "tag.nutrientDeficiency": "Deficiențe de nutrienți",
+    "tag.fungal": "Boli fungice",
+    "tag.bacterial": "Boli bacteriene",
+    "tag.viral": "Boli virale",
+    "tag.sunburn": "Arsuri solare",
+    "tag.speciesId": "Identificarea speciei",
+    "tag.leafDrop": "Cădere frunze",
+    "tag.stuntedGrowth": "Creștere oprită",
+    "common.back": "Înapoi",
+    "search.title": 'Caută planta ta<br><em>și află ce o supără.</em>',
+    "search.subtitle": "Fără poză — alege planta, spune-ne ce observi, iar AI-ul îți dă cauza cea mai probabilă.",
+    "search.step1Label": "Ce plantă ai?",
+    "search.inputPlaceholder": "Scrie: ficus, roșie, orhidee…",
+    "search.step2Label": "Spune-ne ce observi",
+    "search.step2Sub": 'Scrie tu ce se întâmplă <strong>sau</strong> bifează cel puțin un simptom mai jos.',
+    "search.freeTextPlaceholder": "Ex: de o săptămână frunzele de jos se îngălbenesc și cad, deși o ud des…",
+    "search.diagnoseBtn": "Află cauza probabilă",
+    "search.loadingTitle": "Analizez…",
+    "result.shareBtn": "Distribuie",
+    "result.pdfBtn": "Descarcă PDF",
+    "history.clearBtn": "Șterge istoricul",
+    "history.title": "Istoricul analizelor",
+    "history.subtitle": "Analizele sunt salvate local, doar pe dispozitivul tău.",
+    "history.empty": 'Nu ai încă nicio analiză salvată.<br>Fotografiază prima ta plantă!',
+    "settings.text": 'PlantDoc folosește modelul <strong>Claude Opus 4.8</strong> (Anthropic) pentru analiza imaginilor. Introdu cheia ta API — este salvată doar în browserul tău și nu părăsește dispozitivul decât către serverul Anthropic. Poți obține o cheie de pe <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.',
+    "settings.apiKeyLabel": "Cheia API Anthropic",
+    "settings.cancel": "Renunță",
+    "settings.save": "Salvează",
+    "footer.note": "PlantDoc · Diagnostic orientativ generat de AI — pentru cazuri grave consultă un specialist horticol.",
+
+    "loading.step1": "Pregătesc imaginea…",
+    "loading.step2": "Trimit fotografia către AI…",
+    "loading.step3": "Examinez frunzele și tulpina…",
+    "loading.step4": "Caut semne de boli și dăunători…",
+    "loading.step5": "Identific specia plantei…",
+    "loading.step6": "Formulez recomandările…",
+    "health.sanatoasa": "Plantă sănătoasă",
+    "health.probleme_minore": "Probleme minore",
+    "health.probleme_moderate": "Probleme moderate",
+    "health.probleme_grave": "Probleme grave",
+    "severity.scazuta": "Gravitate scăzută",
+    "severity.medie": "Gravitate medie",
+    "severity.ridicata": "Gravitate ridicată",
+    "result.imgAlt": "Fotografia plantei analizate",
+    "result.noPlant": "Nu am detectat o plantă",
+    "result.unknownSpecies": "Specie neidentificată",
+    "result.idConfidence": "Identificare: {value}% încredere",
+    "result.causesHeading": "Cauza probabilă",
+    "result.solutionsHeading": "Cum rezolvi problema",
+    "result.confidenceLabel": "Nivel de încredere",
+    "result.recoveryTime": "Timp estimat de recuperare: {time}",
+    "result.careTipsHeading": "Recomandări de îngrijire",
+    "result.careTipsFor": "Sfaturi adaptate pentru {name}.",
+    "result.copied": "✓ Copiat în clipboard",
+    "chat.title": "Discută cu PlantDoc",
+    "chat.intro": "Ai întrebări sau nu ești de acord cu diagnosticul? Scrie-i AI-ului — îți răspunde ca într-un chat.",
+    "chat.placeholder": "Scrie un mesaj… (ex: cred că e prea multă apă, nu lipsă)",
+    "chat.sendAria": "Trimite mesajul",
+    "chat.describedPlant": "planta descrisă",
+    "chat.contextTextOnly": "Am cerut un diagnostic pentru {plant}, pe baza descrierii mele (fără fotografie). Voi pune întrebări sau voi comenta diagnosticul de mai jos.",
+    "chat.contextWithImage": "Aceasta este planta pe care ai analizat-o. Voi pune întrebări sau voi comenta diagnosticul de mai jos.",
+    "history.noPlantDetected": "Fără plantă detectată",
+    "share.header": "🌿 Diagnostic PlantDoc",
+    "share.title": "Diagnostic PlantDoc",
+    "share.plant": "Plantă: {name} ({latin})",
+    "share.problem": "⚠️ {title} (încredere: {confidence}%)",
+    "share.causesLine": "Cauze probabile: {causes}",
+    "share.solutionsLine": "Rezolvare: {solutions}",
+    "share.recoveryLine": "Recuperare estimată: {time}",
+    "err.notImage": "Fișierul selectat nu este o imagine. Alege o fotografie (JPG, PNG, WebP…).",
+    "err.imageReadFail": "Imaginea nu a putut fi citită. Încearcă alt fișier.",
+    "err.network": "Nu m-am putut conecta la serverul de analiză. Verifică conexiunea la internet și încearcă din nou.",
+    "err.networkChat": "Nu m-am putut conecta la server. Verifică conexiunea la internet și încearcă din nou.",
+    "err.refusalImage": "Analiza nu a putut fi finalizată pentru această imagine. Încearcă o altă fotografie a plantei.",
+    "err.maxTokensImage": "Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou cu o imagine mai simplă.",
+    "err.noValidResponse": "Nu am primit un răspuns valid de la AI. Încearcă din nou.",
+    "err.parseFail": "Răspunsul AI nu a putut fi interpretat. Încearcă din nou.",
+    "err.refusalText": "Analiza nu a putut fi finalizată. Încearcă să reformulezi descrierea.",
+    "err.maxTokensText": "Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou.",
+    "err.refusalChat": "Nu pot răspunde la acest mesaj. Încearcă să reformulezi.",
+    "err.noValidChat": "Nu am primit un răspuns valid. Încearcă din nou.",
+    "err.http401": "Cheia API nu este validă. Deschide Setările (rotița din dreapta sus) și verifică cheia introdusă.",
+    "err.http403": "Cheia API nu are permisiunea necesară pentru acest model. Verifică setările contului tău Anthropic.",
+    "err.http404": "Modelul AI solicitat nu a fost găsit. Este posibil ca aplicația să necesite o actualizare.",
+    "err.http413": "Imaginea este prea mare. Încearcă o fotografie cu rezoluție mai mică.",
+    "err.http429": "Ai trimis prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou.",
+    "err.http529": "Serverul de analiză este momentan supraîncărcat. Încearcă din nou în câteva minute.",
+    "err.http5xx": "Serverul de analiză a întâmpinat o eroare temporară. Încearcă din nou în câteva minute.",
+    "err.httpInvalidRequest": "Cererea a fost respinsă de server: {message}",
+    "err.httpDefault": "A apărut o eroare neașteptată la analiză. Încearcă din nou.",
+    "err.needApiKey": "Pentru analiză este nevoie de o cheie API Anthropic. Introdu-o în fereastra de setări.",
+    "err.needApiKeyChat": "Am nevoie de cheia API ca să pot răspunde. O introduci din rotița de Setări (dreapta sus).",
+    "err.unexpected": "A apărut o eroare neașteptată. Încearcă din nou.",
+    "err.unexpectedShort": "A apărut o eroare. Încearcă din nou.",
+    "err.choosePlant": "Alege întâi o plantă din listă sau scrie numele ei.",
+    "err.needSymptom": "Scrie tu ce observi sau bifează cel puțin un simptom.",
+    "err.shareUnavailable": "Distribuirea nu este disponibilă pe acest dispozitiv.",
+    "confirm.clearHistory": "Sigur vrei să ștergi tot istoricul analizelor?",
+    "apiMsg.plant": "Planta: {plant}",
+    "apiMsg.symptoms": "Simptome observate: {list}",
+    "apiMsg.userDescription": "Descrierea utilizatorului: {text}",
+    "apiMsg.askCause": "Oferă cauza cea mai probabilă și cum se rezolvă.",
+    "apiMsg.analyzeImage": "Analizează această plantă și oferă diagnosticul complet.",
+  },
+
+  en: {
+    "header.search.title": "Quick search",
+    "header.search.aria": "Quick plant search",
+    "header.history.title": "Analysis history",
+    "header.theme.title": "Toggle theme",
+    "header.theme.aria": "Toggle light/dark theme",
+    "header.settings.title": "Settings",
+    "header.lang.title": "Change language",
+    "capture.title": 'Is your plant having a problem?<br><em>Get the diagnosis in seconds.</em>',
+    "capture.subtitle": "Photograph your plant or upload an image from your gallery. The AI identifies the problem, the likely causes, and tells you exactly how to fix it.",
+    "capture.hint": "Drag an image here or use the buttons below",
+    "capture.cameraBtn": "Photograph the plant",
+    "capture.galleryBtn": "Upload image",
+    "capture.analyzeBtn": "Analyze the plant",
+    "capture.changeImageBtn": "Change image",
+    "capture.previewAlt": "Preview of the plant image",
+    "capture.loadingTitle": "Analyzing the plant…",
+    "error.title": "Something went wrong",
+    "features.title": "What PlantDoc can identify",
+    "tag.yellowLeaves": "Yellow leaves",
+    "tag.brownLeaves": "Brown leaves",
+    "tag.dryLeaves": "Dry leaves",
+    "tag.wiltedLeaves": "Wilted leaves",
+    "tag.blackSpots": "Black spots",
+    "tag.whiteSpots": "White spots",
+    "tag.mold": "Mold",
+    "tag.rootRot": "Root rot",
+    "tag.pests": "Pests",
+    "tag.underwatering": "Underwatering",
+    "tag.overwatering": "Overwatering",
+    "tag.lowLight": "Low light",
+    "tag.tooMuchLight": "Too much light",
+    "tag.nutrientDeficiency": "Nutrient deficiencies",
+    "tag.fungal": "Fungal diseases",
+    "tag.bacterial": "Bacterial diseases",
+    "tag.viral": "Viral diseases",
+    "tag.sunburn": "Sunburn",
+    "tag.speciesId": "Species identification",
+    "tag.leafDrop": "Leaf drop",
+    "tag.stuntedGrowth": "Stunted growth",
+    "common.back": "Back",
+    "search.title": 'Search for your plant<br><em>and find out what\'s wrong.</em>',
+    "search.subtitle": "No photo needed — pick the plant, tell us what you're seeing, and the AI gives you the most likely cause.",
+    "search.step1Label": "What plant do you have?",
+    "search.inputPlaceholder": "Type: fig, tomato, orchid…",
+    "search.step2Label": "Tell us what you're seeing",
+    "search.step2Sub": 'Describe it yourself <strong>or</strong> check at least one symptom below.',
+    "search.freeTextPlaceholder": "E.g.: for a week the lower leaves have been turning yellow and dropping, even though I water it often…",
+    "search.diagnoseBtn": "Find the likely cause",
+    "search.loadingTitle": "Analyzing…",
+    "result.shareBtn": "Share",
+    "result.pdfBtn": "Download PDF",
+    "history.clearBtn": "Clear history",
+    "history.title": "Analysis history",
+    "history.subtitle": "Analyses are saved locally, only on your device.",
+    "history.empty": 'You don\'t have any saved analyses yet.<br>Photograph your first plant!',
+    "settings.text": 'PlantDoc uses the <strong>Claude Opus 4.8</strong> model (Anthropic) to analyze images. Enter your API key — it is saved only in your browser and never leaves your device except to reach the Anthropic server. You can get a key at <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.',
+    "settings.apiKeyLabel": "Anthropic API key",
+    "settings.cancel": "Cancel",
+    "settings.save": "Save",
+    "footer.note": "PlantDoc · AI-generated indicative diagnosis — for serious cases, consult a horticultural specialist.",
+
+    "loading.step1": "Preparing the image…",
+    "loading.step2": "Sending the photo to the AI…",
+    "loading.step3": "Examining the leaves and stem…",
+    "loading.step4": "Looking for signs of disease and pests…",
+    "loading.step5": "Identifying the plant species…",
+    "loading.step6": "Putting together the recommendations…",
+    "health.sanatoasa": "Healthy plant",
+    "health.probleme_minore": "Minor issues",
+    "health.probleme_moderate": "Moderate issues",
+    "health.probleme_grave": "Serious issues",
+    "severity.scazuta": "Low severity",
+    "severity.medie": "Medium severity",
+    "severity.ridicata": "High severity",
+    "result.imgAlt": "Photo of the analyzed plant",
+    "result.noPlant": "No plant detected",
+    "result.unknownSpecies": "Unidentified species",
+    "result.idConfidence": "Identification: {value}% confidence",
+    "result.causesHeading": "Likely cause",
+    "result.solutionsHeading": "How to fix it",
+    "result.confidenceLabel": "Confidence level",
+    "result.recoveryTime": "Estimated recovery time: {time}",
+    "result.careTipsHeading": "Care recommendations",
+    "result.careTipsFor": "Tips tailored for {name}.",
+    "result.copied": "✓ Copied to clipboard",
+    "chat.title": "Chat with PlantDoc",
+    "chat.intro": "Have questions or disagree with the diagnosis? Ask the AI — it replies like a chat.",
+    "chat.placeholder": "Write a message… (e.g. I think it's overwatering, not underwatering)",
+    "chat.sendAria": "Send message",
+    "chat.describedPlant": "the described plant",
+    "chat.contextTextOnly": "I asked for a diagnosis for {plant}, based on my description (no photo). I'll ask questions or comment on the diagnosis below.",
+    "chat.contextWithImage": "This is the plant you analyzed. I'll ask questions or comment on the diagnosis below.",
+    "history.noPlantDetected": "No plant detected",
+    "share.header": "🌿 PlantDoc diagnosis",
+    "share.title": "PlantDoc diagnosis",
+    "share.plant": "Plant: {name} ({latin})",
+    "share.problem": "⚠️ {title} (confidence: {confidence}%)",
+    "share.causesLine": "Likely causes: {causes}",
+    "share.solutionsLine": "Fix: {solutions}",
+    "share.recoveryLine": "Estimated recovery: {time}",
+    "err.notImage": "The selected file isn't an image. Choose a photo (JPG, PNG, WebP…).",
+    "err.imageReadFail": "The image couldn't be read. Try another file.",
+    "err.network": "Couldn't connect to the analysis server. Check your internet connection and try again.",
+    "err.networkChat": "Couldn't connect to the server. Check your internet connection and try again.",
+    "err.refusalImage": "The analysis couldn't be completed for this image. Try another photo of the plant.",
+    "err.maxTokensImage": "The response was too long and got cut off. Try again with a simpler image.",
+    "err.noValidResponse": "Didn't receive a valid response from the AI. Try again.",
+    "err.parseFail": "The AI's response couldn't be parsed. Try again.",
+    "err.refusalText": "The analysis couldn't be completed. Try rephrasing the description.",
+    "err.maxTokensText": "The response was too long and got cut off. Try again.",
+    "err.refusalChat": "Can't reply to this message. Try rephrasing it.",
+    "err.noValidChat": "Didn't receive a valid response. Try again.",
+    "err.http401": "The API key isn't valid. Open Settings (the gear icon, top right) and check the key you entered.",
+    "err.http403": "The API key doesn't have permission for this model. Check your Anthropic account settings.",
+    "err.http404": "The requested AI model wasn't found. The app may need an update.",
+    "err.http413": "The image is too large. Try a lower-resolution photo.",
+    "err.http429": "Too many requests in a short time. Wait a minute and try again.",
+    "err.http529": "The analysis server is currently overloaded. Try again in a few minutes.",
+    "err.http5xx": "The analysis server ran into a temporary error. Try again in a few minutes.",
+    "err.httpInvalidRequest": "The request was rejected by the server: {message}",
+    "err.httpDefault": "An unexpected error occurred during analysis. Try again.",
+    "err.needApiKey": "An Anthropic API key is needed for analysis. Enter it in the settings window.",
+    "err.needApiKeyChat": "I need the API key to be able to reply. Enter it via the Settings gear (top right).",
+    "err.unexpected": "An unexpected error occurred. Try again.",
+    "err.unexpectedShort": "An error occurred. Try again.",
+    "err.choosePlant": "First choose a plant from the list or type its name.",
+    "err.needSymptom": "Describe what you're seeing or check at least one symptom.",
+    "err.shareUnavailable": "Sharing isn't available on this device.",
+    "confirm.clearHistory": "Are you sure you want to clear the entire analysis history?",
+    "apiMsg.plant": "Plant: {plant}",
+    "apiMsg.symptoms": "Observed symptoms: {list}",
+    "apiMsg.userDescription": "User's description: {text}",
+    "apiMsg.askCause": "Give the most likely cause and how to fix it.",
+    "apiMsg.analyzeImage": "Analyze this plant and provide the full diagnosis.",
+  },
+
+  ru: {
+    "header.search.title": "Быстрый поиск",
+    "header.search.aria": "Быстрый поиск растения",
+    "header.history.title": "История анализов",
+    "header.theme.title": "Сменить тему",
+    "header.theme.aria": "Переключить светлую/тёмную тему",
+    "header.settings.title": "Настройки",
+    "header.lang.title": "Сменить язык",
+    "capture.title": 'У вашего растения проблема?<br><em>Узнайте диагноз за несколько секунд.</em>',
+    "capture.subtitle": "Сфотографируйте растение или загрузите изображение из галереи. Искусственный интеллект определит проблему, вероятные причины и подскажет, как её решить.",
+    "capture.hint": "Перетащите изображение сюда или используйте кнопки ниже",
+    "capture.cameraBtn": "Сфотографировать растение",
+    "capture.galleryBtn": "Загрузить изображение",
+    "capture.analyzeBtn": "Проанализировать растение",
+    "capture.changeImageBtn": "Изменить изображение",
+    "capture.previewAlt": "Предпросмотр изображения растения",
+    "capture.loadingTitle": "Анализирую растение…",
+    "error.title": "Возникла проблема",
+    "features.title": "Что умеет определять PlantDoc",
+    "tag.yellowLeaves": "Жёлтые листья",
+    "tag.brownLeaves": "Бурые листья",
+    "tag.dryLeaves": "Сухие листья",
+    "tag.wiltedLeaves": "Увядшие листья",
+    "tag.blackSpots": "Чёрные пятна",
+    "tag.whiteSpots": "Белые пятна",
+    "tag.mold": "Плесень",
+    "tag.rootRot": "Гниение корней",
+    "tag.pests": "Вредители",
+    "tag.underwatering": "Недостаток воды",
+    "tag.overwatering": "Избыток воды",
+    "tag.lowLight": "Недостаток света",
+    "tag.tooMuchLight": "Слишком много света",
+    "tag.nutrientDeficiency": "Дефицит питательных веществ",
+    "tag.fungal": "Грибковые заболевания",
+    "tag.bacterial": "Бактериальные заболевания",
+    "tag.viral": "Вирусные заболевания",
+    "tag.sunburn": "Солнечные ожоги",
+    "tag.speciesId": "Определение вида",
+    "tag.leafDrop": "Опадание листьев",
+    "tag.stuntedGrowth": "Остановка роста",
+    "common.back": "Назад",
+    "search.title": 'Найдите своё растение<br><em>и узнайте, что его беспокоит.</em>',
+    "search.subtitle": "Без фото — выберите растение, расскажите, что вы наблюдаете, и ИИ назовёт самую вероятную причину.",
+    "search.step1Label": "Какое у вас растение?",
+    "search.inputPlaceholder": "Напишите: фикус, помидор, орхидея…",
+    "search.step2Label": "Расскажите, что вы наблюдаете",
+    "search.step2Sub": 'Опишите своими словами <strong>или</strong> отметьте хотя бы один симптом ниже.',
+    "search.freeTextPlaceholder": "Например: уже неделю нижние листья желтеют и опадают, хотя я поливаю его часто…",
+    "search.diagnoseBtn": "Узнать вероятную причину",
+    "search.loadingTitle": "Анализирую…",
+    "result.shareBtn": "Поделиться",
+    "result.pdfBtn": "Скачать PDF",
+    "history.clearBtn": "Очистить историю",
+    "history.title": "История анализов",
+    "history.subtitle": "Анализы сохраняются локально, только на вашем устройстве.",
+    "history.empty": 'У вас пока нет сохранённых анализов.<br>Сфотографируйте своё первое растение!',
+    "settings.text": 'PlantDoc использует модель <strong>Claude Opus 4.8</strong> (Anthropic) для анализа изображений. Введите свой API-ключ — он сохраняется только в вашем браузере и не покидает устройство, кроме как для обращения к серверу Anthropic. Ключ можно получить на <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.',
+    "settings.apiKeyLabel": "API-ключ Anthropic",
+    "settings.cancel": "Отмена",
+    "settings.save": "Сохранить",
+    "footer.note": "PlantDoc · Ориентировочный диагноз, созданный ИИ — в серьёзных случаях обратитесь к специалисту-агроному.",
+
+    "loading.step1": "Подготавливаю изображение…",
+    "loading.step2": "Отправляю фото ИИ…",
+    "loading.step3": "Изучаю листья и стебель…",
+    "loading.step4": "Ищу признаки болезней и вредителей…",
+    "loading.step5": "Определяю вид растения…",
+    "loading.step6": "Формулирую рекомендации…",
+    "health.sanatoasa": "Здоровое растение",
+    "health.probleme_minore": "Незначительные проблемы",
+    "health.probleme_moderate": "Умеренные проблемы",
+    "health.probleme_grave": "Серьёзные проблемы",
+    "severity.scazuta": "Низкая серьёзность",
+    "severity.medie": "Средняя серьёзность",
+    "severity.ridicata": "Высокая серьёзность",
+    "result.imgAlt": "Фото проанализированного растения",
+    "result.noPlant": "Растение не обнаружено",
+    "result.unknownSpecies": "Вид не определён",
+    "result.idConfidence": "Определение: {value}% уверенности",
+    "result.causesHeading": "Вероятная причина",
+    "result.solutionsHeading": "Как решить проблему",
+    "result.confidenceLabel": "Уровень уверенности",
+    "result.recoveryTime": "Ориентировочное время восстановления: {time}",
+    "result.careTipsHeading": "Рекомендации по уходу",
+    "result.careTipsFor": "Советы для {name}.",
+    "result.copied": "✓ Скопировано в буфер обмена",
+    "chat.title": "Обсудить с PlantDoc",
+    "chat.intro": "Есть вопросы или не согласны с диагнозом? Напишите ИИ — он ответит вам, как в чате.",
+    "chat.placeholder": "Напишите сообщение… (например: думаю, это перелив, а не недостаток воды)",
+    "chat.sendAria": "Отправить сообщение",
+    "chat.describedPlant": "описанное растение",
+    "chat.contextTextOnly": "Я запросил диагноз для {plant} на основе моего описания (без фото). Я буду задавать вопросы или комментировать диагноз ниже.",
+    "chat.contextWithImage": "Это растение, которое вы проанализировали. Я буду задавать вопросы или комментировать диагноз ниже.",
+    "history.noPlantDetected": "Растение не обнаружено",
+    "share.header": "🌿 Диагноз PlantDoc",
+    "share.title": "Диагноз PlantDoc",
+    "share.plant": "Растение: {name} ({latin})",
+    "share.problem": "⚠️ {title} (уверенность: {confidence}%)",
+    "share.causesLine": "Вероятные причины: {causes}",
+    "share.solutionsLine": "Решение: {solutions}",
+    "share.recoveryLine": "Ориентировочное восстановление: {time}",
+    "err.notImage": "Выбранный файл не является изображением. Выберите фотографию (JPG, PNG, WebP…).",
+    "err.imageReadFail": "Не удалось прочитать изображение. Попробуйте другой файл.",
+    "err.network": "Не удалось подключиться к серверу анализа. Проверьте подключение к интернету и попробуйте снова.",
+    "err.networkChat": "Не удалось подключиться к серверу. Проверьте подключение к интернету и попробуйте снова.",
+    "err.refusalImage": "Не удалось завершить анализ этого изображения. Попробуйте другое фото растения.",
+    "err.maxTokensImage": "Ответ оказался слишком длинным и был прерван. Попробуйте снова с более простым изображением.",
+    "err.noValidResponse": "Не получен корректный ответ от ИИ. Попробуйте снова.",
+    "err.parseFail": "Не удалось разобрать ответ ИИ. Попробуйте снова.",
+    "err.refusalText": "Не удалось завершить анализ. Попробуйте переформулировать описание.",
+    "err.maxTokensText": "Ответ оказался слишком длинным и был прерван. Попробуйте снова.",
+    "err.refusalChat": "Не могу ответить на это сообщение. Попробуйте переформулировать.",
+    "err.noValidChat": "Не получен корректный ответ. Попробуйте снова.",
+    "err.http401": "API-ключ недействителен. Откройте Настройки (значок шестерёнки справа сверху) и проверьте введённый ключ.",
+    "err.http403": "У API-ключа нет разрешения на использование этой модели. Проверьте настройки своего аккаунта Anthropic.",
+    "err.http404": "Запрошенная ИИ-модель не найдена. Возможно, приложению требуется обновление.",
+    "err.http413": "Изображение слишком большое. Попробуйте фото с меньшим разрешением.",
+    "err.http429": "Слишком много запросов за короткое время. Подождите минуту и попробуйте снова.",
+    "err.http529": "Сервер анализа сейчас перегружен. Попробуйте снова через несколько минут.",
+    "err.http5xx": "На сервере анализа произошла временная ошибка. Попробуйте снова через несколько минут.",
+    "err.httpInvalidRequest": "Запрос отклонён сервером: {message}",
+    "err.httpDefault": "При анализе произошла непредвиденная ошибка. Попробуйте снова.",
+    "err.needApiKey": "Для анализа нужен API-ключ Anthropic. Введите его в окне настроек.",
+    "err.needApiKeyChat": "Мне нужен API-ключ, чтобы ответить. Введите его через значок Настроек (справа сверху).",
+    "err.unexpected": "Произошла непредвиденная ошибка. Попробуйте снова.",
+    "err.unexpectedShort": "Произошла ошибка. Попробуйте снова.",
+    "err.choosePlant": "Сначала выберите растение из списка или напишите его название.",
+    "err.needSymptom": "Опишите, что вы наблюдаете, или отметьте хотя бы один симптом.",
+    "err.shareUnavailable": "Функция «Поделиться» недоступна на этом устройстве.",
+    "confirm.clearHistory": "Вы уверены, что хотите очистить всю историю анализов?",
+    "apiMsg.plant": "Растение: {plant}",
+    "apiMsg.symptoms": "Наблюдаемые симптомы: {list}",
+    "apiMsg.userDescription": "Описание пользователя: {text}",
+    "apiMsg.askCause": "Назови наиболее вероятную причину и как её устранить.",
+    "apiMsg.analyzeImage": "Проанализируй это растение и предоставь полный диагноз.",
+  },
+};
+
+/** Întoarce textul tradus pentru `key`, cu interpolare `{var}` opțională. */
+function t(key, vars) {
+  const table = I18N[currentLang] || I18N.ro;
+  let text = key in table ? table[key] : (I18N.ro[key] ?? key);
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+    }
+  }
+  return text;
+}
 
 // ===== js/config.js =====
 /**
@@ -1621,23 +2076,34 @@ const MAX_HISTORY_ITEMS = 20;
  * Modelul răspunde exclusiv prin JSON-ul impus de RESPONSE_SCHEMA,
  * deci aici ne concentrăm pe calitatea diagnosticului.
  */
-const SYSTEM_PROMPT = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza fotografiilor.
+const SYSTEM_PROMPT_BASE = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza fotografiilor.
 
 Sarcina ta:
 1. Verifică dacă imaginea conține o plantă. Dacă nu conține, setează "is_plant" pe false și explică pe scurt în "summary".
-2. Dacă poți, identifică specia plantei (nume popular românesc + denumire științifică) și estimează încrederea identificării.
+2. Dacă poți, identifică specia plantei (nume popular + denumire științifică) și estimează încrederea identificării.
 3. Identifică TOATE problemele vizibile: frunze galbene/maronii/uscate/ofilite, pete negre sau albe, mucegai, putrezirea rădăcinilor, dăunători (afide, păianjeni roșii, musculițe albe etc.), lipsă sau exces de apă, lumină insuficientă sau excesivă, deficiențe de nutrienți, boli fungice/bacteriene/virale, arsuri solare sau orice altă problemă vizibilă.
 4. Pentru fiecare problemă oferă: cauzele probabile (ordonate de la cea mai probabilă), nivelul de încredere (0-100), pași concreți de rezolvare și timpul estimat de recuperare.
 5. Dacă planta este sănătoasă, spune asta clar și oferă doar recomandări de întreținere.
 
-Stil: limbaj simplu, pe înțelesul oricui, fără jargon. Explică raționamentul pe scurt în descrierea fiecărei probleme (ce indicii vizuale te-au condus la concluzie). Recomandările de îngrijire generală trebuie adaptate speciei identificate, dacă e cunoscută. Scrie totul în limba română.`;
+Stil: limbaj simplu, pe înțelesul oricui, fără jargon. Explică raționamentul pe scurt în descrierea fiecărei probleme (ce indicii vizuale te-au condus la concluzie). Recomandările de îngrijire generală trebuie adaptate speciei identificate, dacă e cunoscută.`;
+
+/** Instrucțiunea de limbă, adăugată la finalul fiecărui prompt de sistem. */
+const LANG_DIRECTIVE = {
+  ro: "Scrie totul în limba română, inclusiv numele popular al plantei.",
+  en: "Write everything in English, including the plant's common name.",
+  ru: "Пиши всё на русском языке, включая народное название растения.",
+};
+
+function systemPromptFor(lang) {
+  return `${SYSTEM_PROMPT_BASE} ${LANG_DIRECTIVE[lang]}`;
+}
 
 /**
  * Promptul de sistem pentru diagnosticul pe bază de text (fără poză).
  * Utilizatorul alege specia și descrie simptomele; modelul deduce cauza
  * probabilă. Folosește aceeași schemă structurată ca analiza din imagine.
  */
-const TEXT_SYSTEM_PROMPT = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza descrierii oferite de utilizator (specia plantei + simptomele observate + o descriere liberă), FĂRĂ fotografie.
+const TEXT_SYSTEM_PROMPT_BASE = `Ești PlantDoc, un expert horticol care diagnostichează problemele plantelor pe baza descrierii oferite de utilizator (specia plantei + simptomele observate + o descriere liberă), FĂRĂ fotografie.
 
 Sarcina ta:
 1. Setează "is_plant" pe true (utilizatorul a indicat deja o plantă).
@@ -1646,13 +2112,17 @@ Sarcina ta:
 4. Ține cont de specificul speciei (nevoi de apă, lumină, sol) când explici cauzele.
 5. Dacă simptomele descrise nu indică o problemă clară, spune asta și oferă recomandări de întreținere.
 
-Important: nu ai imagine, deci bazează-te DOAR pe ce a scris utilizatorul; nu inventa simptome pe care nu le-a menționat. Explică pe scurt raționamentul în descrierea fiecărei probleme. Scrie totul în limba română, simplu și clar.`;
+Important: nu ai imagine, deci bazează-te DOAR pe ce a scris utilizatorul; nu inventa simptome pe care nu le-a menționat. Explică pe scurt raționamentul în descrierea fiecărei probleme. Scrie simplu și clar.`;
+
+function textSystemPromptFor(lang) {
+  return `${TEXT_SYSTEM_PROMPT_BASE} ${LANG_DIRECTIVE[lang]}`;
+}
 
 /**
  * Promptul de sistem pentru chatul de continuare (după diagnostic).
  * Aici utilizatorul poate pune întrebări sau poate contrazice diagnosticul.
  */
-const CHAT_SYSTEM_PROMPT = `Ești PlantDoc, un expert horticol prietenos care continuă o conversație despre diagnosticul unei plante pe care tocmai l-ai oferit.
+const CHAT_SYSTEM_PROMPT_BASE = `Ești PlantDoc, un expert horticol prietenos care continuă o conversație despre diagnosticul unei plante pe care tocmai l-ai oferit.
 
 Utilizatorul poate:
 - să pună întrebări suplimentare despre problemă, cauze sau tratament;
@@ -1660,7 +2130,11 @@ Utilizatorul poate:
 
 Când nu e de acord: ascultă-i argumentele cu atenție, reconsideră sincer diagnosticul, recunoaște dacă avea dreptate și corectează-te, sau explică-ți politicos raționamentul dacă rămâi la concluzie. Folosește imaginea plantei ca referință.
 
-Stil: cald, clar, la obiect, în limba română. Răspunsuri scurte și utile (2-5 fraze de obicei), fără jargon. Nu inventa informații — dacă ceva nu se poate determina din imagine, spune asta.`;
+Stil: cald, clar, la obiect. Răspunsuri scurte și utile (2-5 fraze de obicei), fără jargon. Nu inventa informații — dacă ceva nu se poate determina din imagine, spune asta.`;
+
+function chatSystemPromptFor(lang) {
+  return `${CHAT_SYSTEM_PROMPT_BASE} ${LANG_DIRECTIVE[lang]}`;
+}
 
 /** Numărul maxim de tokeni pentru un răspuns din chat. */
 const CHAT_MAX_TOKENS = 2048;
@@ -1859,7 +2333,7 @@ function clearHistory() {
  */
 async function prepareImage(file) {
   if (!file.type.startsWith("image/")) {
-    throw new Error("Fișierul selectat nu este o imagine. Alege o fotografie (JPG, PNG, WebP…).");
+    throw new Error(t("err.notImage"));
   }
 
   const image = await loadImage(file);
@@ -1890,7 +2364,7 @@ function loadImage(file) {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Imaginea nu a putut fi citită. Încearcă alt fișier."));
+      reject(new Error(t("err.imageReadFail")));
     };
     img.src = url;
   });
@@ -1960,7 +2434,7 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: MAX_TOKENS,
-        system: SYSTEM_PROMPT,
+        system: systemPromptFor(currentLang),
         // Gândire adaptivă: modelul decide singur cât raționament e necesar.
         thinking: { type: "adaptive" },
         // Structured outputs: răspunsul respectă garantat schema noastră.
@@ -1977,7 +2451,7 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
               },
               {
                 type: "text",
-                text: "Analizează această plantă și oferă diagnosticul complet.",
+                text: t("apiMsg.analyzeImage"),
               },
             ],
           },
@@ -1986,9 +2460,7 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
     });
   } catch {
     // fetch aruncă doar la probleme de rețea (offline, DNS, CORS blocat).
-    throw new AnalysisError(
-      "Nu m-am putut conecta la serverul de analiză. Verifică conexiunea la internet și încearcă din nou."
-    );
+    throw new AnalysisError(t("err.network"));
   }
 
   if (!response.ok) {
@@ -1999,28 +2471,24 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
 
   // Modelul poate refuza analiza din motive de siguranță.
   if (data.stop_reason === "refusal") {
-    throw new AnalysisError(
-      "Analiza nu a putut fi finalizată pentru această imagine. Încearcă o altă fotografie a plantei."
-    );
+    throw new AnalysisError(t("err.refusalImage"));
   }
 
   // Răspunsul a fost tăiat de limita de tokeni — JSON-ul poate fi incomplet.
   if (data.stop_reason === "max_tokens") {
-    throw new AnalysisError(
-      "Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou cu o imagine mai simplă."
-    );
+    throw new AnalysisError(t("err.maxTokensImage"));
   }
 
   // Cu structured outputs, primul bloc text conține JSON valid conform schemei.
   const textBlock = data.content.find((block) => block.type === "text");
   if (!textBlock) {
-    throw new AnalysisError("Nu am primit un răspuns valid de la AI. Încearcă din nou.");
+    throw new AnalysisError(t("err.noValidResponse"));
   }
 
   try {
     return JSON.parse(textBlock.text);
   } catch {
-    throw new AnalysisError("Răspunsul AI nu a putut fi interpretat. Încearcă din nou.");
+    throw new AnalysisError(t("err.parseFail"));
   }
 }
 
@@ -2035,14 +2503,14 @@ async function analyzePlant(base64Data, mediaType, apiKey) {
  */
 async function analyzePlantByText(input, apiKey) {
   // Construim un mesaj clar pentru model din datele introduse de utilizator.
-  const lines = [`Planta: ${input.plantName}${input.latin ? ` (${input.latin})` : ""}`];
+  const lines = [t("apiMsg.plant", { plant: `${input.plantName}${input.latin ? ` (${input.latin})` : ""}` })];
   if (input.symptoms?.length) {
-    lines.push(`Simptome observate: ${input.symptoms.join(", ")}`);
+    lines.push(t("apiMsg.symptoms", { list: input.symptoms.join(", ") }));
   }
   if (input.freeText?.trim()) {
-    lines.push(`Descrierea utilizatorului: ${input.freeText.trim()}`);
+    lines.push(t("apiMsg.userDescription", { text: input.freeText.trim() }));
   }
-  lines.push("Oferă cauza cea mai probabilă și cum se rezolvă.");
+  lines.push(t("apiMsg.askCause"));
   const userText = lines.join("\n");
 
   let response;
@@ -2058,7 +2526,7 @@ async function analyzePlantByText(input, apiKey) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: MAX_TOKENS,
-        system: TEXT_SYSTEM_PROMPT,
+        system: textSystemPromptFor(currentLang),
         thinking: { type: "adaptive" },
         output_config: {
           format: { type: "json_schema", schema: RESPONSE_SCHEMA },
@@ -2067,9 +2535,7 @@ async function analyzePlantByText(input, apiKey) {
       }),
     });
   } catch {
-    throw new AnalysisError(
-      "Nu m-am putut conecta la serverul de analiză. Verifică conexiunea la internet și încearcă din nou."
-    );
+    throw new AnalysisError(t("err.network"));
   }
 
   if (!response.ok) {
@@ -2079,20 +2545,20 @@ async function analyzePlantByText(input, apiKey) {
   const data = await response.json();
 
   if (data.stop_reason === "refusal") {
-    throw new AnalysisError("Analiza nu a putut fi finalizată. Încearcă să reformulezi descrierea.");
+    throw new AnalysisError(t("err.refusalText"));
   }
   if (data.stop_reason === "max_tokens") {
-    throw new AnalysisError("Răspunsul a fost prea lung și a fost întrerupt. Încearcă din nou.");
+    throw new AnalysisError(t("err.maxTokensText"));
   }
 
   const textBlock = data.content.find((block) => block.type === "text");
   if (!textBlock) {
-    throw new AnalysisError("Nu am primit un răspuns valid de la AI. Încearcă din nou.");
+    throw new AnalysisError(t("err.noValidResponse"));
   }
   try {
     return JSON.parse(textBlock.text);
   } catch {
-    throw new AnalysisError("Răspunsul AI nu a putut fi interpretat. Încearcă din nou.");
+    throw new AnalysisError(t("err.parseFail"));
   }
 }
 
@@ -2119,15 +2585,13 @@ async function chatFollowUp(messages, apiKey) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: CHAT_MAX_TOKENS,
-        system: CHAT_SYSTEM_PROMPT,
+        system: chatSystemPromptFor(currentLang),
         thinking: { type: "adaptive" },
         messages,
       }),
     });
   } catch {
-    throw new AnalysisError(
-      "Nu m-am putut conecta la server. Verifică conexiunea la internet și încearcă din nou."
-    );
+    throw new AnalysisError(t("err.networkChat"));
   }
 
   if (!response.ok) {
@@ -2137,7 +2601,7 @@ async function chatFollowUp(messages, apiKey) {
   const data = await response.json();
 
   if (data.stop_reason === "refusal") {
-    throw new AnalysisError("Nu pot răspunde la acest mesaj. Încearcă să reformulezi.");
+    throw new AnalysisError(t("err.refusalChat"));
   }
 
   // Concatenăm toate blocurile de text din răspuns.
@@ -2148,13 +2612,13 @@ async function chatFollowUp(messages, apiKey) {
     .trim();
 
   if (!text) {
-    throw new AnalysisError("Nu am primit un răspuns valid. Încearcă din nou.");
+    throw new AnalysisError(t("err.noValidChat"));
   }
   return text;
 }
 
 /**
- * Transformă erorile HTTP ale API-ului în mesaje clare, în română.
+ * Transformă erorile HTTP ale API-ului în mesaje clare, în limba curentă.
  * @param {Response} response
  * @returns {Promise<string>}
  */
@@ -2172,25 +2636,25 @@ async function friendlyHttpError(response) {
 
   switch (response.status) {
     case 401:
-      return "Cheia API nu este validă. Deschide Setările (rotița din dreapta sus) și verifică cheia introdusă.";
+      return t("err.http401");
     case 403:
-      return "Cheia API nu are permisiunea necesară pentru acest model. Verifică setările contului tău Anthropic.";
+      return t("err.http403");
     case 404:
-      return "Modelul AI solicitat nu a fost găsit. Este posibil ca aplicația să necesite o actualizare.";
+      return t("err.http404");
     case 413:
-      return "Imaginea este prea mare. Încearcă o fotografie cu rezoluție mai mică.";
+      return t("err.http413");
     case 429:
-      return "Ai trimis prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou.";
+      return t("err.http429");
     case 529:
-      return "Serverul de analiză este momentan supraîncărcat. Încearcă din nou în câteva minute.";
+      return t("err.http529");
     default:
       if (response.status >= 500) {
-        return "Serverul de analiză a întâmpinat o eroare temporară. Încearcă din nou în câteva minute.";
+        return t("err.http5xx");
       }
       if (apiType === "invalid_request_error" && apiMessage) {
-        return `Cererea a fost respinsă de server: ${apiMessage}`;
+        return t("err.httpInvalidRequest", { message: apiMessage });
       }
-      return "A apărut o eroare neașteptată la analiză. Încearcă din nou.";
+      return t("err.httpDefault");
   }
 }
 
@@ -2213,9 +2677,9 @@ function el(tag, className, text) {
   return node;
 }
 
-/** Formatează un timestamp în română: „17 iulie 2026, 14:30". */
+/** Formatează un timestamp în limba curentă: „17 iulie 2026, 14:30". */
 function formatDate(timestamp) {
-  return new Date(timestamp).toLocaleString("ro-RO", {
+  return new Date(timestamp).toLocaleString(LOCALE[currentLang], {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -2224,19 +2688,19 @@ function formatDate(timestamp) {
   });
 }
 
-/** Etichete în română pentru starea de sănătate + stilul insignei. */
-const HEALTH_LABELS = {
-  sanatoasa: { text: "Plantă sănătoasă", badge: "badge-ok" },
-  probleme_minore: { text: "Probleme minore", badge: "badge-warn" },
-  probleme_moderate: { text: "Probleme moderate", badge: "badge-warn" },
-  probleme_grave: { text: "Probleme grave", badge: "badge-danger" },
+/** Stilul insignei pentru fiecare stare de sănătate (textul vine din t()). */
+const HEALTH_BADGE = {
+  sanatoasa: "badge-ok",
+  probleme_minore: "badge-warn",
+  probleme_moderate: "badge-warn",
+  probleme_grave: "badge-danger",
 };
 
-/** Etichete în română pentru gravitatea unei probleme. */
-const SEVERITY_LABELS = {
-  scazuta: { text: "Gravitate scăzută", badge: "badge-ok" },
-  medie: { text: "Gravitate medie", badge: "badge-warn" },
-  ridicata: { text: "Gravitate ridicată", badge: "badge-danger" },
+/** Stilul insignei pentru fiecare nivel de gravitate (textul vine din t()). */
+const SEVERITY_BADGE = {
+  scazuta: "badge-ok",
+  medie: "badge-warn",
+  ridicata: "badge-danger",
 };
 
 /** Construiește o bară vizuală de încredere (0-100%). */
@@ -2277,28 +2741,29 @@ function renderResult(container, entry) {
 
   const img = el("img");
   img.src = entry.thumbnail;
-  img.alt = "Fotografia plantei analizate";
+  img.alt = t("result.imgAlt");
   headerGrid.appendChild(img);
 
   const info = el("div");
   info.appendChild(el("p", "result-date", formatDate(entry.date)));
 
   if (!result.is_plant) {
-    info.appendChild(el("h2", "plant-name", "Nu am detectat o plantă"));
+    info.appendChild(el("h2", "plant-name", t("result.noPlant")));
   } else if (result.plant?.detected) {
     info.appendChild(el("h2", "plant-name", result.plant.common_name));
     info.appendChild(el("p", "plant-latin", result.plant.scientific_name));
   } else {
-    info.appendChild(el("h2", "plant-name", "Specie neidentificată"));
+    info.appendChild(el("h2", "plant-name", t("result.unknownSpecies")));
   }
 
   const badges = el("div", "badges-row");
   if (result.is_plant) {
-    const health = HEALTH_LABELS[result.health_status] ?? HEALTH_LABELS.probleme_minore;
-    badges.appendChild(el("span", `badge ${health.badge}`, health.text));
+    const healthBadge = HEALTH_BADGE[result.health_status] ?? HEALTH_BADGE.probleme_minore;
+    const healthKey = result.health_status in HEALTH_BADGE ? result.health_status : "probleme_minore";
+    badges.appendChild(el("span", `badge ${healthBadge}`, t(`health.${healthKey}`)));
     if (result.plant?.detected) {
       badges.appendChild(
-        el("span", "badge badge-blue", `Identificare: ${result.plant.confidence}% încredere`)
+        el("span", "badge badge-blue", t("result.idConfidence", { value: result.plant.confidence }))
       );
     }
   }
@@ -2319,21 +2784,22 @@ function renderResult(container, entry) {
 
     const titleRow = el("div", "problem-title-row");
     titleRow.appendChild(el("h3", "problem-title", problem.title));
-    const severity = SEVERITY_LABELS[problem.severity] ?? SEVERITY_LABELS.medie;
-    titleRow.appendChild(el("span", `badge ${severity.badge}`, severity.text));
+    const severityBadge = SEVERITY_BADGE[problem.severity] ?? SEVERITY_BADGE.medie;
+    const severityKey = problem.severity in SEVERITY_BADGE ? problem.severity : "medie";
+    titleRow.appendChild(el("span", `badge ${severityBadge}`, t(`severity.${severityKey}`)));
     card.appendChild(titleRow);
 
     card.appendChild(el("p", "problem-desc", problem.description));
-    card.appendChild(confidenceBar(problem.confidence, "Nivel de încredere"));
+    card.appendChild(confidenceBar(problem.confidence, t("result.confidenceLabel")));
 
-    card.appendChild(el("h4", "result-subheading", "Cauza probabilă"));
+    card.appendChild(el("h4", "result-subheading", t("result.causesHeading")));
     card.appendChild(list(problem.causes, "result-list"));
 
-    card.appendChild(el("h4", "result-subheading", "Cum rezolvi problema"));
+    card.appendChild(el("h4", "result-subheading", t("result.solutionsHeading")));
     card.appendChild(list(problem.solutions, "result-list checklist"));
 
     const recovery = el("div", "recovery-row");
-    recovery.append("⏳ ", el("span", "", `Timp estimat de recuperare: ${problem.recovery_time}`));
+    recovery.append("⏳ ", el("span", "", t("result.recoveryTime", { time: problem.recovery_time })));
     card.appendChild(recovery);
 
     container.appendChild(card);
@@ -2342,10 +2808,10 @@ function renderResult(container, entry) {
   /* --- Recomandări generale de îngrijire --- */
   if (result.care_tips?.length) {
     const care = el("article", "result-card");
-    care.appendChild(el("h3", "problem-title", "Recomandări de îngrijire"));
+    care.appendChild(el("h3", "problem-title", t("result.careTipsHeading")));
     if (result.plant?.detected) {
       care.appendChild(
-        el("p", "problem-desc", `Sfaturi adaptate pentru ${result.plant.common_name}.`)
+        el("p", "problem-desc", t("result.careTipsFor", { name: result.plant.common_name }))
       );
     }
     care.appendChild(list(result.care_tips, "result-list checklist"));
@@ -2363,10 +2829,8 @@ function renderResult(container, entry) {
  */
 function buildChatCard() {
   const card = el("article", "result-card chat-card no-print");
-  card.appendChild(el("h3", "problem-title", "Discută cu PlantDoc"));
-  card.appendChild(
-    el("p", "chat-intro", "Ai întrebări sau nu ești de acord cu diagnosticul? Scrie-i AI-ului — îți răspunde ca într-un chat.")
-  );
+  card.appendChild(el("h3", "problem-title", t("chat.title")));
+  card.appendChild(el("p", "chat-intro", t("chat.intro")));
 
   const messages = el("div", "chat-messages");
   messages.id = "chatMessages";
@@ -2379,14 +2843,14 @@ function buildChatCard() {
   const input = document.createElement("textarea");
   input.id = "chatInput";
   input.rows = 1;
-  input.placeholder = "Scrie un mesaj… (ex: cred că e prea multă apă, nu lipsă)";
+  input.placeholder = t("chat.placeholder");
   form.appendChild(input);
 
   const send = document.createElement("button");
   send.id = "chatSend";
   send.type = "submit";
   send.className = "chat-send";
-  send.setAttribute("aria-label", "Trimite mesajul");
+  send.setAttribute("aria-label", t("chat.sendAria"));
   send.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>';
   form.appendChild(send);
 
@@ -2434,11 +2898,11 @@ function buildChatContext(entry) {
   if (entry.imageless) {
     const plant = entry.result.plant?.detected
       ? `${entry.result.plant.common_name} (${entry.result.plant.scientific_name})`
-      : "planta descrisă";
+      : t("chat.describedPlant");
     return [
       {
         role: "user",
-        content: `Am cerut un diagnostic pentru ${plant}, pe baza descrierii mele (fără fotografie). Voi pune întrebări sau voi comenta diagnosticul de mai jos.`,
+        content: t("chat.contextTextOnly", { plant }),
       },
       { role: "assistant", content: diagnosis },
     ];
@@ -2456,7 +2920,7 @@ function buildChatContext(entry) {
         { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } },
         {
           type: "text",
-          text: "Aceasta este planta pe care ai analizat-o. Voi pune întrebări sau voi comenta diagnosticul de mai jos.",
+          text: t("chat.contextWithImage"),
         },
       ],
     },
@@ -2509,14 +2973,15 @@ function renderHistory(container, history, onOpen) {
     const title = entry.result.plant?.detected
       ? entry.result.plant.common_name
       : entry.result.is_plant
-        ? "Specie neidentificată"
-        : "Fără plantă detectată";
+        ? t("result.unknownSpecies")
+        : t("history.noPlantDetected");
     body.appendChild(el("p", "history-card-title", title));
     body.appendChild(el("p", "history-card-sub", formatDate(entry.date)));
 
     if (entry.result.is_plant) {
-      const health = HEALTH_LABELS[entry.result.health_status] ?? HEALTH_LABELS.probleme_minore;
-      body.appendChild(el("span", `badge ${health.badge}`, health.text));
+      const healthBadge = HEALTH_BADGE[entry.result.health_status] ?? HEALTH_BADGE.probleme_minore;
+      const healthKey = entry.result.health_status in HEALTH_BADGE ? entry.result.health_status : "probleme_minore";
+      body.appendChild(el("span", `badge ${healthBadge}`, t(`health.${healthKey}`)));
     }
 
     card.appendChild(body);
@@ -2534,18 +2999,18 @@ function renderHistory(container, history, onOpen) {
  * @returns {string}
  */
 function buildShareText(result) {
-  const lines = ["🌿 Diagnostic PlantDoc", ""];
+  const lines = [t("share.header"), ""];
 
   if (result.plant?.detected) {
-    lines.push(`Plantă: ${result.plant.common_name} (${result.plant.scientific_name})`);
+    lines.push(t("share.plant", { name: result.plant.common_name, latin: result.plant.scientific_name }));
   }
   lines.push(result.summary, "");
 
   for (const problem of result.problems ?? []) {
-    lines.push(`⚠️ ${problem.title} (încredere: ${problem.confidence}%)`);
-    lines.push(`Cauze probabile: ${problem.causes.join("; ")}`);
-    lines.push(`Rezolvare: ${problem.solutions.join("; ")}`);
-    lines.push(`Recuperare estimată: ${problem.recovery_time}`, "");
+    lines.push(t("share.problem", { title: problem.title, confidence: problem.confidence }));
+    lines.push(t("share.causesLine", { causes: problem.causes.join("; ") }));
+    lines.push(t("share.solutionsLine", { solutions: problem.solutions.join("; ") }));
+    lines.push(t("share.recoveryLine", { time: problem.recovery_time }), "");
   }
 
   return lines.join("\n").trim();
@@ -2700,6 +3165,145 @@ const PLANTS = [
   { name: "Măslin", latin: "Olea europaea" },
 ];
 
+/**
+ * Numele popular al fiecărei plante din PLANTS, în engleză și rusă
+ * (cheia e numele românesc exact din PLANTS). Denumirea științifică
+ * (latin) rămâne aceeași în toate limbile, deci nu are nevoie de traducere.
+ */
+const PLANT_NAMES = {
+  "Ficus lira": { en: "Fiddle-leaf fig", ru: "Фикус лировидный" },
+  "Ficus Benjamin": { en: "Weeping fig", ru: "Фикус Бенджамина" },
+  "Ficus cauciucat": { en: "Rubber plant", ru: "Фикус каучуконосный" },
+  "Monstera": { en: "Monstera", ru: "Монстера" },
+  "Pothos (Iederă de camera)": { en: "Pothos", ru: "Потос (сциндапсус)" },
+  "Filodendron": { en: "Philodendron", ru: "Филодендрон" },
+  "Sansevieria (Limba soacrei)": { en: "Snake plant", ru: "Сансевиерия (тёщин язык)" },
+  "Dracena": { en: "Dragon tree", ru: "Драцена" },
+  "Zamioculcas (Planta ZZ)": { en: "ZZ plant", ru: "Замиокулькас" },
+  "Spatifil (Crinul păcii)": { en: "Peace lily", ru: "Спатифиллум" },
+  "Orhidee Phalaenopsis": { en: "Phalaenopsis orchid", ru: "Орхидея фаленопсис" },
+  "Aloe vera": { en: "Aloe vera", ru: "Алоэ вера" },
+  "Cactus": { en: "Cactus", ru: "Кактус" },
+  "Suculentă Echeveria": { en: "Echeveria succulent", ru: "Эхеверия" },
+  "Jad (Arborele de bani)": { en: "Jade plant", ru: "Толстянка (денежное дерево)" },
+  "Begonie": { en: "Begonia", ru: "Бегония" },
+  "Mușcată": { en: "Geranium", ru: "Герань" },
+  "Violetă africană": { en: "African violet", ru: "Узамбарская фиалка" },
+  "Ciclamen": { en: "Cyclamen", ru: "Цикламен" },
+  "Kalanchoe": { en: "Kalanchoe", ru: "Каланхоэ" },
+  "Anthurium (Floarea flamingo)": { en: "Anthurium", ru: "Антуриум" },
+  "Calathea": { en: "Calathea", ru: "Калатея" },
+  "Maranta (Planta rugăciunii)": { en: "Prayer plant", ru: "Маранта" },
+  "Aglaonema": { en: "Aglaonema", ru: "Аглаонема" },
+  "Dieffenbachia": { en: "Dieffenbachia", ru: "Диффенбахия" },
+  "Croton": { en: "Croton", ru: "Кротон" },
+  "Yucca": { en: "Yucca", ru: "Юкка" },
+  "Palmier de camera": { en: "Parlor palm", ru: "Комнатная пальма (хамедорея)" },
+  "Palmier Areca": { en: "Areca palm", ru: "Арека" },
+  "Ferigă de Boston": { en: "Boston fern", ru: "Бостонский папоротник" },
+  "Feriga cuib de pasăre": { en: "Bird's nest fern", ru: "Асплениум" },
+  "Iederă": { en: "English ivy", ru: "Плющ" },
+  "Planta păianjen": { en: "Spider plant", ru: "Хлорофитум" },
+  "Peperomia": { en: "Peperomia", ru: "Пеперомия" },
+  "Pilea (Planta banilor chinezească)": { en: "Chinese money plant", ru: "Пилея" },
+  "Hoya (Floarea de ceară)": { en: "Wax plant", ru: "Хойя" },
+  "Fittonia": { en: "Fittonia", ru: "Фиттония" },
+  "Schefflera (Umbreluță)": { en: "Umbrella tree", ru: "Шеффлера" },
+  "Trandafir de camera": { en: "Indoor rose", ru: "Комнатная роза" },
+  "Azalee": { en: "Azalea", ru: "Азалия" },
+  "Gardenia": { en: "Gardenia", ru: "Гардения" },
+  "Hibiscus": { en: "Hibiscus", ru: "Гибискус" },
+  "Poinsettia (Steaua Crăciunului)": { en: "Poinsettia", ru: "Пуансеттия" },
+  "Crizantemă": { en: "Chrysanthemum", ru: "Хризантема" },
+  "Bonsai": { en: "Bonsai", ru: "Бонсай" },
+  "Bambus norocos": { en: "Lucky bamboo", ru: "Бамбук счастья" },
+  "Tradescantia": { en: "Tradescantia", ru: "Традесканция" },
+  "Coleus": { en: "Coleus", ru: "Колеус" },
+  "Busuioc": { en: "Basil", ru: "Базилик" },
+  "Mentă": { en: "Mint", ru: "Мята" },
+  "Pătrunjel": { en: "Parsley", ru: "Петрушка" },
+  "Cimbru": { en: "Thyme", ru: "Чабрец" },
+  "Rozmarin": { en: "Rosemary", ru: "Розмарин" },
+  "Oregano": { en: "Oregano", ru: "Орегано" },
+  "Salvie": { en: "Sage", ru: "Шалфей" },
+  "Mărar": { en: "Dill", ru: "Укроп" },
+  "Coriandru": { en: "Coriander", ru: "Кориандр" },
+  "Leuștean": { en: "Lovage", ru: "Любисток" },
+  "Lavandă": { en: "Lavender", ru: "Лаванда" },
+  "Ceapă verde": { en: "Green onion", ru: "Зелёный лук" },
+  "Roșie": { en: "Tomato", ru: "Помидор" },
+  "Ardei": { en: "Pepper", ru: "Перец" },
+  "Castravete": { en: "Cucumber", ru: "Огурец" },
+  "Vânătă": { en: "Eggplant", ru: "Баклажан" },
+  "Dovlecel": { en: "Zucchini", ru: "Кабачок" },
+  "Salată": { en: "Lettuce", ru: "Салат" },
+  "Spanac": { en: "Spinach", ru: "Шпинат" },
+  "Morcov": { en: "Carrot", ru: "Морковь" },
+  "Cartof": { en: "Potato", ru: "Картофель" },
+  "Ceapă": { en: "Onion", ru: "Лук" },
+  "Usturoi": { en: "Garlic", ru: "Чеснок" },
+  "Varză": { en: "Cabbage", ru: "Капуста" },
+  "Fasole": { en: "Beans", ru: "Фасоль" },
+  "Mazăre": { en: "Peas", ru: "Горох" },
+  "Porumb": { en: "Corn", ru: "Кукуруза" },
+  "Dovleac": { en: "Pumpkin", ru: "Тыква" },
+  "Ridiche": { en: "Radish", ru: "Редис" },
+  "Sfeclă": { en: "Beet", ru: "Свёкла" },
+  "Căpșun": { en: "Strawberry", ru: "Клубника" },
+  "Zmeur": { en: "Raspberry", ru: "Малина" },
+  "Afin": { en: "Blueberry", ru: "Черника" },
+  "Viță de vie": { en: "Grapevine", ru: "Виноград" },
+  "Lămâi": { en: "Lemon tree", ru: "Лимон" },
+  "Portocal": { en: "Orange tree", ru: "Апельсин" },
+  "Măr": { en: "Apple tree", ru: "Яблоня" },
+  "Păr": { en: "Pear tree", ru: "Груша" },
+  "Prun": { en: "Plum tree", ru: "Слива" },
+  "Cireș": { en: "Cherry tree", ru: "Черешня" },
+  "Piersic": { en: "Peach tree", ru: "Персик" },
+  "Cais": { en: "Apricot tree", ru: "Абрикос" },
+  "Nuc": { en: "Walnut tree", ru: "Грецкий орех" },
+  "Smochin": { en: "Fig tree", ru: "Инжир" },
+  "Avocado": { en: "Avocado", ru: "Авокадо" },
+  "Trandafir": { en: "Rose", ru: "Роза" },
+  "Lalea": { en: "Tulip", ru: "Тюльпан" },
+  "Narcisă": { en: "Daffodil", ru: "Нарцисс" },
+  "Bujor": { en: "Peony", ru: "Пион" },
+  "Crin": { en: "Lily", ru: "Лилия" },
+  "Petunie": { en: "Petunia", ru: "Петуния" },
+  "Panseluță": { en: "Pansy", ru: "Анютины глазки" },
+  "Gherghină (Dalie)": { en: "Dahlia", ru: "Георгин" },
+  "Floarea-soarelui": { en: "Sunflower", ru: "Подсолнух" },
+  "Crăiță": { en: "Marigold", ru: "Бархатцы" },
+  "Zorele": { en: "Morning glory", ru: "Ипомея" },
+  "Hortensie": { en: "Hydrangea", ru: "Гортензия" },
+  "Liliac": { en: "Lilac", ru: "Сирень" },
+  "Iasomie": { en: "Jasmine", ru: "Жасмин" },
+  "Gladiolă": { en: "Gladiolus", ru: "Гладиолус" },
+  "Zambilă": { en: "Hyacinth", ru: "Гиацинт" },
+  "Gura leului": { en: "Snapdragon", ru: "Львиный зев" },
+  "Nemțișor": { en: "Larkspur", ru: "Дельфиниум" },
+  "Mac": { en: "Poppy", ru: "Мак" },
+  "Margaretă": { en: "Daisy", ru: "Ромашка" },
+  "Garoafă": { en: "Carnation", ru: "Гвоздика" },
+  "Begonie de grădină": { en: "Garden begonia", ru: "Садовая бегония" },
+  "Surfinie": { en: "Surfinia petunia", ru: "Сурфиния" },
+  "Gazon (Iarbă)": { en: "Lawn grass", ru: "Газон (трава)" },
+  "Tuia": { en: "Thuja", ru: "Туя" },
+  "Molid": { en: "Spruce", ru: "Ель" },
+  "Pin": { en: "Pine", ru: "Сосна" },
+  "Mesteacăn": { en: "Birch", ru: "Берёза" },
+  "Stejar": { en: "Oak", ru: "Дуб" },
+  "Arțar": { en: "Maple", ru: "Клён" },
+  "Salcie": { en: "Willow", ru: "Ива" },
+  "Măslin": { en: "Olive tree", ru: "Олива" },
+};
+
+/** Numele plantei în limba curentă (rămâne cel românesc dacă nu e în tabel). */
+function plantName(plant, lang) {
+  if (lang === "ro") return plant.name;
+  return PLANT_NAMES[plant.name]?.[lang] ?? plant.name;
+}
+
 // ===== shim namespace storage =====
 const storage = { getApiKey, setApiKey, getTheme, setTheme, getHistory, addToHistory, getHistoryEntry, removeHistoryEntry, clearHistory };
 
@@ -2715,13 +3319,13 @@ const storage = { getApiKey, setApiKey, getTheme, setTheme, getHistory, addToHis
 
 
 
-/** Simptomele/factorii oferiți ca opțiuni la căutarea rapidă. */
+/** Simptomele/factorii oferiți ca opțiuni la căutarea rapidă (chei din I18N, sub "tag."). */
 const SYMPTOMS = [
-  "Frunze galbene", "Frunze maronii", "Frunze uscate", "Frunze ofilite",
-  "Pete negre", "Pete albe", "Mucegai", "Putrezirea rădăcinilor",
-  "Dăunători", "Lipsă de apă", "Exces de apă", "Lipsă de lumină",
-  "Prea multă lumină", "Deficiențe de nutrienți", "Boli fungice",
-  "Boli bacteriene", "Boli virale", "Arsuri solare", "Cădere frunze", "Creștere oprită",
+  "yellowLeaves", "brownLeaves", "dryLeaves", "wiltedLeaves",
+  "blackSpots", "whiteSpots", "mold", "rootRot",
+  "pests", "underwatering", "overwatering", "lowLight",
+  "tooMuchLight", "nutrientDeficiency", "fungal",
+  "bacterial", "viral", "sunburn", "leafDrop", "stuntedGrowth",
 ];
 
 /* ---------- Referințe DOM ---------- */
@@ -2780,6 +3384,7 @@ const dom = {
   // antet & dialoguri
   brandLink: $("brandLink"),
   themeBtn: $("themeBtn"),
+  langBtn: $("langBtn"),
   settingsBtn: $("settingsBtn"),
   settingsDialog: $("settingsDialog"),
   apiKeyInput: $("apiKeyInput"),
@@ -2883,16 +3488,19 @@ dom.changeImageBtn.addEventListener("click", () => {
 /* ---------- Analiza ---------- */
 
 /** Pașii afișați în timpul analizei (doar informativ, pentru utilizator). */
-const LOADING_STEPS = [
-  "Pregătesc imaginea…",
-  "Trimit fotografia către AI…",
-  "Examinez frunzele și tulpina…",
-  "Caut semne de boli și dăunători…",
-  "Identific specia plantei…",
-  "Formulez recomandările…",
-];
+function loadingSteps() {
+  return [
+    t("loading.step1"),
+    t("loading.step2"),
+    t("loading.step3"),
+    t("loading.step4"),
+    t("loading.step5"),
+    t("loading.step6"),
+  ];
+}
 
 function startProgress(stepEl = dom.loadingStep, fillEl = dom.progressFill) {
+  const LOADING_STEPS = loadingSteps();
   let step = 0;
   stepEl.textContent = LOADING_STEPS[0];
   fillEl.style.width = "8%";
@@ -2918,7 +3526,7 @@ dom.analyzeBtn.addEventListener("click", async () => {
   // Fără cheie API nu putem analiza — deschidem direct setările.
   const apiKey = storage.getApiKey();
   if (!apiKey) {
-    showError("Pentru analiză este nevoie de o cheie API Anthropic. Introdu-o în fereastra de setări.");
+    showError(t("err.needApiKey"));
     openSettings();
     return;
   }
@@ -2950,11 +3558,7 @@ dom.analyzeBtn.addEventListener("click", async () => {
   } catch (error) {
     stopProgress();
     dom.capturePreview.classList.remove("hidden");
-    showError(
-      error instanceof AnalysisError
-        ? error.message
-        : "A apărut o eroare neașteptată. Încearcă din nou."
-    );
+    showError(error instanceof AnalysisError ? error.message : t("err.unexpected"));
   } finally {
     dom.captureLoading.classList.add("hidden");
   }
@@ -3007,7 +3611,7 @@ function setupChat(entry) {
 
     const apiKey = storage.getApiKey();
     if (!apiKey) {
-      appendChatBubble(messages, "assistant", "Am nevoie de cheia API ca să pot răspunde. O introduci din rotița de Setări (dreapta sus).");
+      appendChatBubble(messages, "assistant", t("err.needApiKeyChat"));
       openSettings();
       return;
     }
@@ -3030,7 +3634,7 @@ function setupChat(entry) {
       appendChatBubble(
         messages,
         "assistant",
-        error instanceof AnalysisError ? error.message : "A apărut o eroare. Încearcă din nou."
+        error instanceof AnalysisError ? error.message : t("err.unexpectedShort")
       );
     } finally {
       send.disabled = false;
@@ -3052,7 +3656,8 @@ for (const symptom of SYMPTOMS) {
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "symptom-chip";
-  chip.textContent = symptom;
+  chip.textContent = t(`tag.${symptom}`);
+  chip.dataset.symptom = symptom;
   chip.addEventListener("click", () => {
     chip.classList.toggle("selected");
     if (chip.classList.contains("selected")) selectedSymptoms.add(symptom);
@@ -3088,7 +3693,10 @@ dom.plantSearchInput.addEventListener("input", () => {
     return;
   }
   const matches = PLANTS.filter(
-    (p) => p.name.toLowerCase().includes(query) || p.latin.toLowerCase().includes(query)
+    (p) =>
+      p.name.toLowerCase().includes(query) ||
+      p.latin.toLowerCase().includes(query) ||
+      plantName(p, currentLang).toLowerCase().includes(query)
   ).slice(0, 8);
 
   dom.plantSuggestions.replaceChildren();
@@ -3097,7 +3705,7 @@ dom.plantSearchInput.addEventListener("input", () => {
     li.className = "autocomplete-item";
     const name = document.createElement("span");
     name.className = "ac-name";
-    name.textContent = plant.name;
+    name.textContent = plantName(plant, currentLang);
     const latin = document.createElement("span");
     latin.className = "ac-latin";
     latin.textContent = plant.latin;
@@ -3123,7 +3731,7 @@ dom.plantSearchInput.addEventListener("keydown", (event) => {
 
 function selectPlant(plant) {
   chosenPlant = plant;
-  dom.plantSearchInput.value = plant.name;
+  dom.plantSearchInput.value = plantName(plant, currentLang);
   dom.plantSuggestions.classList.add("hidden");
   dom.searchStep2.classList.remove("hidden");
   dom.searchStep2.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3136,20 +3744,20 @@ dom.diagnoseBtn.addEventListener("click", async () => {
     chosenPlant = { name: dom.plantSearchInput.value.trim(), latin: "" };
   }
   if (!chosenPlant) {
-    showSearchError("Alege întâi o plantă din listă sau scrie numele ei.");
+    showSearchError(t("err.choosePlant"));
     return;
   }
 
   // Obligatoriu: fie descriere scrisă de mână, fie cel puțin un simptom bifat.
   const hasFreeText = dom.freeTextInput.value.trim().length > 0;
   if (!hasFreeText && selectedSymptoms.size === 0) {
-    showSearchError("Scrie tu ce observi sau bifează cel puțin un simptom.");
+    showSearchError(t("err.needSymptom"));
     return;
   }
 
   const apiKey = storage.getApiKey();
   if (!apiKey) {
-    showSearchError("Pentru analiză este nevoie de o cheie API Anthropic. Introdu-o în Setări.");
+    showSearchError(t("err.needApiKey"));
     openSettings();
     return;
   }
@@ -3162,10 +3770,10 @@ dom.diagnoseBtn.addEventListener("click", async () => {
   try {
     const result = await analyzePlantByText(
       {
-        plantName: chosenPlant.name,
+        plantName: plantName(chosenPlant, currentLang),
         latin: chosenPlant.latin,
         freeText: dom.freeTextInput.value,
-        symptoms: [...selectedSymptoms],
+        symptoms: [...selectedSymptoms].map((s) => t(`tag.${s}`)),
       },
       apiKey
     );
@@ -3183,9 +3791,7 @@ dom.diagnoseBtn.addEventListener("click", async () => {
   } catch (error) {
     stopProgress(dom.searchProgressFill);
     dom.searchStep2.classList.remove("hidden");
-    showSearchError(
-      error instanceof AnalysisError ? error.message : "A apărut o eroare neașteptată. Încearcă din nou."
-    );
+    showSearchError(error instanceof AnalysisError ? error.message : t("err.unexpected"));
   } finally {
     dom.searchLoading.classList.add("hidden");
   }
@@ -3207,7 +3813,7 @@ dom.shareBtn.addEventListener("click", async () => {
 
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Diagnostic PlantDoc", text });
+      await navigator.share({ title: t("share.title"), text });
     } catch {
       /* utilizatorul a anulat distribuirea — nu e o eroare */
     }
@@ -3217,10 +3823,10 @@ dom.shareBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(text);
     const original = dom.shareBtn.innerHTML;
-    dom.shareBtn.textContent = "✓ Copiat în clipboard";
+    dom.shareBtn.textContent = t("result.copied");
     setTimeout(() => (dom.shareBtn.innerHTML = original), 2000);
   } catch {
-    showError("Distribuirea nu este disponibilă pe acest dispozitiv.");
+    showError(t("err.shareUnavailable"));
   }
 });
 
@@ -3241,7 +3847,7 @@ dom.historyBtn.addEventListener("click", openHistory);
 dom.historyBackBtn.addEventListener("click", () => showView("capture"));
 
 dom.clearHistoryBtn.addEventListener("click", () => {
-  if (confirm("Sigur vrei să ștergi tot istoricul analizelor?")) {
+  if (confirm(t("confirm.clearHistory"))) {
     storage.clearHistory();
     openHistory();
   }
@@ -3273,6 +3879,52 @@ function showError(message) {
 function hideError() {
   dom.errorBox.classList.add("hidden");
 }
+
+/* ---------- Schimbarea limbii ---------- */
+
+/** Aplică traducerile din I18N pe tot ce e marcat cu data-i18n*. */
+function applyI18n() {
+  document.documentElement.lang = currentLang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+    for (const pair of el.getAttribute("data-i18n-attr").split(";")) {
+      const [attr, key] = pair.split(":").map((s) => s.trim());
+      if (attr && key) el.setAttribute(attr, t(key));
+    }
+  });
+
+  if (dom.langBtn) dom.langBtn.textContent = currentLang.toUpperCase();
+
+  // Chip-urile de simptome sunt construite din JS: re-traducem doar textul.
+  for (const chip of dom.symptomGrid.children) {
+    chip.textContent = t(`tag.${chip.dataset.symptom}`);
+  }
+
+  // Ecranele generate dinamic se reconstruiesc, ca să prindă noua limbă.
+  if (!views.history.classList.contains("hidden")) {
+    openHistory();
+  }
+  if (!views.result.classList.contains("hidden") && currentEntry) {
+    renderResult(dom.resultContent, currentEntry);
+    setupChat(currentEntry);
+  }
+}
+
+dom.langBtn.addEventListener("click", () => {
+  const next = LANGS[(LANGS.indexOf(currentLang) + 1) % LANGS.length];
+  currentLang = next;
+  setLangPref(next);
+  applyI18n();
+});
+
+// Traduce imediat interfața statică, în limba salvată anterior (dacă nu e română).
+applyI18n();
 
 })();
 </script>
